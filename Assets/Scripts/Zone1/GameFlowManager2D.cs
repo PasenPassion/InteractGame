@@ -7,6 +7,8 @@ public class GameFlowManager2D : MonoBehaviour
     [Header("===== 可拖拽物体 =====")]
     public GameObject seed;                 // 原始种子
     public GameObject soakedSeed;           // 浸水种子
+    public GameObject basin;                // 原始水盆
+    public GameObject pot;                  // 原始土盆
     public GameObject sproutPot;            // 发芽/稻苗的土盆
     public GameObject seedlingPot;          // 稻苗土盆（工厂返还后）
 
@@ -22,8 +24,8 @@ public class GameFlowManager2D : MonoBehaviour
     public TextMeshProUGUI subtitleText;    // TMP 字幕组件（放在 Canvas 下）
 
     [Header("===== 时间设置 =====")]
-    public float waitTime = 2f;             // 48小时等待时间
-    public float fadeDuration = 0.5f;       // 渐隐渐显持续时间（秒）
+    public float waitTime = 2f;             // 48小时等待时间（渐显+保持+渐隐的总时间）
+    public float holdTime = 1f;             // 完全显示后的保持时间（默认设为0，如果需要完全显示一段时间可以调整）
 
     // 内部状态
     private bool stepWaterDone = false;
@@ -66,10 +68,14 @@ public class GameFlowManager2D : MonoBehaviour
             if (text48hFactorySR != null) originalFactoryColor = text48hFactorySR.color;
         }
 
-        // 初始状态：只激活种子
+        // 初始状态：只激活种子和原始水盆/土盆
         HideAllOverlays();
         seed.SetActive(true);
         SetDraggable(seed, true);
+
+        // 确保原始水盆和土盆可见
+        if (basin != null) basin.SetActive(true);
+        if (pot != null) pot.SetActive(true);
 
         // 其他物体初始不可拖拽且隐藏
         if (soakedSeed != null) { soakedSeed.SetActive(false); SetDraggable(soakedSeed, false); }
@@ -185,26 +191,17 @@ public class GameFlowManager2D : MonoBehaviour
         // 显示字幕
         ShowSubtitle("在播种之前需要对种子进行浸种，浸种的目的是促进种子较早发芽，还可以杀死一些虫卵和病毒。");
 
-        // 隐藏原始种子，显示带种子的水盆叠图
+        // 隐藏原始种子和原始水盆，显示带种子的水盆叠图
         seedObj.SetActive(false);
+        if (basin != null) basin.SetActive(false);           // 隐藏原始水盆
         if (basinOverlay != null) basinOverlay.SetActive(true);
 
-        // 渐显显示"48小时后"
-        if (text48hWaterSR != null && text48hWater != null)
-        {
-            yield return StartCoroutine(FadeInSprite(text48hWaterSR, text48hWater));
-        }
+        // 48小时效果：渐显 + 保持 + 渐隐，总时间等于 waitTime
+        yield return StartCoroutine(Play48HourEffect(text48hWaterSR, text48hWater, waitTime, holdTime));
 
-        yield return new WaitForSeconds(waitTime);
-
-        // 渐隐隐藏"48小时后"
-        if (text48hWaterSR != null && text48hWater != null)
-        {
-            yield return StartCoroutine(FadeOutSprite(text48hWaterSR, text48hWater));
-        }
-
-        // 隐藏水盆叠图
+        // 隐藏水盆叠图，恢复原始水盆
         if (basinOverlay != null) basinOverlay.SetActive(false);
+        if (basin != null) basin.SetActive(true);            // 恢复原始水盆
 
         // 显示新字幕
         ShowSubtitle("种子喝饱水啦！现在把泡好的种子拖到土盆里吧！");
@@ -228,16 +225,19 @@ public class GameFlowManager2D : MonoBehaviour
         // 显示字幕
         ShowSubtitle("土壤给了种子温暖的家和营养。");
 
-        // 隐藏浸水种子，显示带种子的土盆叠图
+        // 隐藏浸水种子和原始土盆，显示带种子的土盆叠图
         soakedSeedObj.SetActive(false);
+        if (pot != null) pot.SetActive(false);               // 隐藏原始土盆
         if (potOverlay != null) potOverlay.SetActive(true);
 
         yield return new WaitForSeconds(waitTime);
 
         // 显示新字幕
         ShowSubtitle("快把埋好种子的土盆拖进育苗工厂吧！");
-        // 隐藏土盆叠图
+
+        // 隐藏土盆叠图，恢复原始土盆
         if (potOverlay != null) potOverlay.SetActive(false);
+
         // 显示发芽土盆（可拖拽）
         if (sproutPot != null)
         {
@@ -259,26 +259,18 @@ public class GameFlowManager2D : MonoBehaviour
 
         // 隐藏发芽土盆，显示关门的工厂叠图
         sproutPotObj.SetActive(false);
+        if (pot != null) pot.SetActive(true);                // 恢复原始土盆
         if (factoryOverlay != null) factoryOverlay.SetActive(true);
 
-        // 渐显显示"48小时后"
-        if (text48hFactorySR != null && text48hFactory != null)
-        {
-            yield return StartCoroutine(FadeInSprite(text48hFactorySR, text48hFactory));
-        }
-
-        yield return new WaitForSeconds(waitTime);
-
-        // 渐隐隐藏"48小时后"
-        if (text48hFactorySR != null && text48hFactory != null)
-        {
-            yield return StartCoroutine(FadeOutSprite(text48hFactorySR, text48hFactory));
-        }
+        // 48小时效果：渐显 + 保持 + 渐隐，总时间等于 waitTime
+        yield return StartCoroutine(Play48HourEffect(text48hFactorySR, text48hFactory, waitTime, holdTime));
 
         // 显示新字幕
         ShowSubtitle("种子发芽了！现在把秧苗拖进大棚里吧！");
+
         // 隐藏工厂叠图
         if (factoryOverlay != null) factoryOverlay.SetActive(false);
+
         // 稻苗土盆重新出现
         if (seedlingPot != null)
         {
@@ -307,9 +299,73 @@ public class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// SpriteRenderer 渐显效果（从透明到不透明）
+    /// 播放48小时效果：渐显 + 保持 + 渐隐
     /// </summary>
-    private IEnumerator FadeInSprite(SpriteRenderer sr, GameObject targetObj)
+    /// <param name="sr">SpriteRenderer组件</param>
+    /// <param name="targetObj">目标物体</param>
+    /// <param name="totalTime">总时间（渐显+保持+渐隐）</param>
+    /// <param name="customHoldTime">自定义保持时间（如果为0，则渐显和渐隐各占一半）</param>
+    private IEnumerator Play48HourEffect(SpriteRenderer sr, GameObject targetObj, float totalTime, float customHoldTime = 0f)
+    {
+        if (sr == null || targetObj == null) yield break;
+
+        // 计算各阶段时间
+        float fadeTime;      // 渐显/渐隐时间
+        float holdTimeLocal; // 保持时间
+
+        if (customHoldTime > 0)
+        {
+            // 如果指定了保持时间，则使用指定的保持时间
+            holdTimeLocal = customHoldTime;
+            fadeTime = (totalTime - holdTimeLocal) / 2f;
+            if (fadeTime < 0) fadeTime = 0;
+        }
+        else
+        {
+            // 默认：渐显和渐隐各占一半时间，保持时间为0
+            fadeTime = totalTime / 2f;
+            holdTimeLocal = 0f;
+        }
+
+        // 1. 渐显
+        if (fadeTime > 0)
+        {
+            yield return StartCoroutine(FadeInSpriteOverTime(sr, targetObj, fadeTime));
+        }
+        else
+        {
+            // 如果渐显时间为0，直接显示
+            targetObj.SetActive(true);
+            Color color = sr.color;
+            color.a = 1f;
+            sr.color = color;
+        }
+
+        // 2. 保持显示
+        if (holdTimeLocal > 0)
+        {
+            yield return new WaitForSeconds(holdTimeLocal);
+        }
+
+        // 3. 渐隐
+        if (fadeTime > 0)
+        {
+            yield return StartCoroutine(FadeOutSpriteOverTime(sr, targetObj, fadeTime));
+        }
+        else
+        {
+            // 如果渐隐时间为0，直接隐藏
+            Color color = sr.color;
+            color.a = 0f;
+            sr.color = color;
+            targetObj.SetActive(false);
+        }
+    }
+
+    /// <summary>
+    /// SpriteRenderer 渐显效果（指定持续时间）
+    /// </summary>
+    private IEnumerator FadeInSpriteOverTime(SpriteRenderer sr, GameObject targetObj, float duration)
     {
         // 确保物体激活
         targetObj.SetActive(true);
@@ -320,10 +376,10 @@ public class GameFlowManager2D : MonoBehaviour
         sr.color = color;
 
         float elapsedTime = 0f;
-        while (elapsedTime < fadeDuration)
+        while (elapsedTime < duration)
         {
             elapsedTime += Time.deltaTime;
-            float alpha = Mathf.Clamp01(elapsedTime / fadeDuration);
+            float alpha = Mathf.Clamp01(elapsedTime / duration);
             sr.color = new Color(color.r, color.g, color.b, alpha);
             yield return null;
         }
@@ -333,18 +389,18 @@ public class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// SpriteRenderer 渐隐效果（从不透明到透明）
+    /// SpriteRenderer 渐隐效果（指定持续时间）
     /// </summary>
-    private IEnumerator FadeOutSprite(SpriteRenderer sr, GameObject targetObj)
+    private IEnumerator FadeOutSpriteOverTime(SpriteRenderer sr, GameObject targetObj, float duration)
     {
         Color color = sr.color;
         float startAlpha = color.a;
         float elapsedTime = 0f;
 
-        while (elapsedTime < fadeDuration)
+        while (elapsedTime < duration)
         {
             elapsedTime += Time.deltaTime;
-            float alpha = Mathf.Lerp(startAlpha, 0f, elapsedTime / fadeDuration);
+            float alpha = Mathf.Lerp(startAlpha, 0f, elapsedTime / duration);
             sr.color = new Color(color.r, color.g, color.b, alpha);
             yield return null;
         }
