@@ -44,6 +44,7 @@ public class StartSceneController : MonoBehaviour
             introVideoPlayer.renderMode = VideoRenderMode.CameraFarPlane;
             introVideoPlayer.targetCameraAlpha = 1f;
             introVideoPlayer.audioOutputMode = VideoAudioOutputMode.Direct;
+            introVideoPlayer.skipOnDrop = true;
             introVideoPlayer.Prepare();
             introVideoPlayer.Play();
         }
@@ -68,6 +69,7 @@ public class StartSceneController : MonoBehaviour
             transitionVideoPlayer.renderMode = VideoRenderMode.RenderTexture;
             transitionVideoPlayer.targetTexture = transitionRT;
             transitionVideoPlayer.audioOutputMode = VideoAudioOutputMode.None;
+            transitionVideoPlayer.skipOnDrop = true;
             transitionVideoPlayer.loopPointReached += OnTransitionVideoFinished;
             transitionVideoPlayer.Prepare();
         }
@@ -80,7 +82,7 @@ public class StartSceneController : MonoBehaviour
 
             defaultRawImageMaterial = transitionRawImage.material;
 
-            Shader shader = Shader.Find("Custom/BlackToTransparent");
+            Shader shader = Resources.Load<Shader>("Shaders/BlackToTransparent");
             if (shader != null)
             {
                 Material mat = new Material(shader);
@@ -89,7 +91,7 @@ public class StartSceneController : MonoBehaviour
             }
             else
             {
-                Debug.LogError("找不到 Shader 'Custom/BlackToTransparent'，请确认 Shaders/BlackToTransparent.shader 已导入。");
+                Debug.LogError("找不到 Shader 'BlackToTransparent'，请确认 Resources/Shaders/BlackToTransparent.shader 已导入。");
             }
         }
     }
