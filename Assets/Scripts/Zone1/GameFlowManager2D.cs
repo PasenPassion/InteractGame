@@ -23,9 +23,13 @@ public class GameFlowManager2D : MonoBehaviour
     [Header("===== 字幕 =====")]
     public TextMeshProUGUI subtitleText;    // TMP 字幕组件（放在 Canvas 下）
 
+    //// 添加一个协程引用，以便精确控制
+    //private Coroutine currentSubtitleCoroutine = null;
+
     [Header("===== 时间设置 =====")]
     public float waitTime = 2f;             // 48小时等待时间（渐显+保持+渐隐的总时间）
     public float holdTime = 1f;             // 完全显示后的保持时间（默认设为0，如果需要完全显示一段时间可以调整）
+    public float subtitleLineDelay = 2.5f;  // 每行字幕显示的时间
 
     // 内部状态
     private bool stepWaterDone = false;
@@ -189,7 +193,10 @@ public class GameFlowManager2D : MonoBehaviour
         stepWaterDone = false;
 
         // 显示字幕
-        ShowSubtitle("在播种之前需要对种子进行浸种，浸种的目的是促进种子较早发芽，还可以杀死一些虫卵和病毒。");
+        StartCoroutine(ShowMultilineSubtitle(true,
+            "在播种之前需要对种子进行浸种",
+            "浸种的目的是促进种子较早发芽，还可以杀死一些虫卵和病毒"
+        ));
 
         // 隐藏原始种子和原始水盆，显示带种子的水盆叠图
         seedObj.SetActive(false);
@@ -197,7 +204,7 @@ public class GameFlowManager2D : MonoBehaviour
         if (basinOverlay != null) basinOverlay.SetActive(true);
 
         // 48小时效果：渐显 + 保持 + 渐隐，总时间等于 waitTime
-        yield return StartCoroutine(Play48HourEffect(text48hWaterSR, text48hWater, waitTime, holdTime));
+        yield return StartCoroutine(Play48HourEffect(text48hWaterSR, text48hWater, subtitleLineDelay * 2, subtitleLineDelay));
 
         // 隐藏水盆叠图，恢复原始水盆
         if (basinOverlay != null) basinOverlay.SetActive(false);
@@ -222,18 +229,20 @@ public class GameFlowManager2D : MonoBehaviour
     {
         stepSoilPotDone = false;
 
-        // 显示字幕
-        ShowSubtitle("土壤给了种子温暖的家和营养。");
-
         // 隐藏浸水种子和原始土盆，显示带种子的土盆叠图
         soakedSeedObj.SetActive(false);
         if (pot != null) pot.SetActive(false);               // 隐藏原始土盆
         if (potOverlay != null) potOverlay.SetActive(true);
 
-        yield return new WaitForSeconds(waitTime);
+        // 分三行显示字幕
+        yield return StartCoroutine(ShowMultilineSubtitle(false,
+             "这个土盆里面装的可不是一般的土",
+             "而是蚯蚓肥、木耳菌和黑土混合而成的育苗基质",
+             "它可以为幼苗提供适宜的生长环境、营养和水分"
+         ));
 
         // 显示新字幕
-        ShowSubtitle("快把埋好种子的土盆拖进育苗工厂吧！");
+        ShowSubtitle("快把埋好种子的盘子拖进育苗工厂吧！");
 
         // 隐藏土盆叠图，恢复原始土盆
         if (potOverlay != null) potOverlay.SetActive(false);
@@ -255,15 +264,17 @@ public class GameFlowManager2D : MonoBehaviour
         stepFactoryDone = false;
 
         // 显示字幕
-        ShowSubtitle("恒温恒湿的育苗工厂，为秧苗提供了最理想的发芽条件，每一株秧苗都长得结实又健康。");
-
+        StartCoroutine(ShowMultilineSubtitle(true,
+             "恒温恒湿的育苗工厂，为秧苗提供了最理想的发芽条件",
+             "每一株秧苗都长得结实又健康"
+         ));
         // 隐藏发芽土盆，显示关门的工厂叠图
         sproutPotObj.SetActive(false);
         if (pot != null) pot.SetActive(true);                // 恢复原始土盆
         if (factoryOverlay != null) factoryOverlay.SetActive(true);
 
         // 48小时效果：渐显 + 保持 + 渐隐，总时间等于 waitTime
-        yield return StartCoroutine(Play48HourEffect(text48hFactorySR, text48hFactory, waitTime, holdTime));
+        yield return StartCoroutine(Play48HourEffect(text48hFactorySR, text48hFactory, subtitleLineDelay * 2, subtitleLineDelay));
 
         // 显示新字幕
         ShowSubtitle("种子发芽了！现在把秧苗拖进大棚里吧！");
@@ -290,7 +301,7 @@ public class GameFlowManager2D : MonoBehaviour
 
         if (greenhouseOverlay != null) greenhouseOverlay.SetActive(true);
 
-        ShowSubtitle("育秧大棚能提高育秧的成秧率，减轻水稻秧苗生产自然风险。");
+        ShowSubtitle("育秧大棚能提高育秧的成秧率，减轻水稻秧苗生产自然风险");
 
         yield return new WaitForSeconds(waitTime);
 
@@ -411,7 +422,41 @@ public class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// 显示字幕（支持多行，自动处理换行）
+    /// 显示多行字幕（支持任意行数）
+    /// </summary>
+    /// <param name="keepLastLine">是否保持最后一行显示（true=常驻，false=最后一行也等待后清空）</param>
+    /// <param name="lines">要显示的文本行数组</param>
+    IEnumerator ShowMultilineSubtitle(bool keepLastLine = true, params string[] lines)
+    {
+        if (subtitleText == null) yield break;
+        if (lines == null || lines.Length == 0) yield break;
+
+        subtitleText.gameObject.SetActive(true);
+
+        for (int i = 0; i < lines.Length; i++)
+        {
+            subtitleText.text = lines[i];
+
+            // 判断是否需要等待
+            bool isLastLine = (i == lines.Length - 1);
+
+            if (!isLastLine)
+            {
+                // 不是最后一行，总是等待
+                yield return new WaitForSeconds(subtitleLineDelay);
+            }
+            else if (isLastLine && !keepLastLine)
+            {
+                // 是最后一行，但不需要常驻，也等待后清空
+                yield return new WaitForSeconds(subtitleLineDelay);
+                subtitleText.text = ""; // 清空字幕
+            }
+            // 如果 isLastLine && keepLastLine == true，则什么都不做，保持显示
+        }
+    }
+
+    /// <summary>
+    /// 显示字幕
     /// </summary>
     void ShowSubtitle(string text)
     {
