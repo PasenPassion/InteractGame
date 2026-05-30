@@ -79,7 +79,7 @@ public class Zone4GameManager : GameFlowManager2D
             transitionVideoPlayer.playOnAwake = false;
             transitionVideoPlayer.renderMode = VideoRenderMode.RenderTexture;
             transitionVideoPlayer.targetTexture = transitionRT;
-            transitionVideoPlayer.audioOutputMode = VideoAudioOutputMode.None;
+            transitionVideoPlayer.audioOutputMode = VideoAudioOutputMode.Direct;
             transitionVideoPlayer.skipOnDrop = true;
             transitionVideoPlayer.loopPointReached += OnTransitionVideoFinished;
             transitionVideoPlayer.Prepare();
