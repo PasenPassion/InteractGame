@@ -7,7 +7,11 @@ public class DropZone2D : MonoBehaviour
         WaterBasin,     // 水盆触发区
         SoilPot,        // 土盆触发区
         Factory,        // 工厂触发区
-        Greenhouse      // 大棚触发区
+        Greenhouse,     // 大棚触发区
+        Farmer,         // 第四关-农民（接镰刀）
+        RiceField,      // 第四关-稻田（接农民）
+        LeftMachineArea,  // 第五关-左侧机器区域
+        RightMachineArea  // 第五关-右侧机器区域
     }
 
     public ZoneType zoneType;
@@ -25,6 +29,10 @@ public class DropZone2D : MonoBehaviour
             hoverEffect.Stop();
             // 清除残留粒子
             hoverEffect.Clear();
+        }
+        if(flowManager == null)
+        {
+            flowManager = GetComponent<GameFlowManager2D>();
         }
     }
 

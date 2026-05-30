@@ -126,7 +126,7 @@ public class GameFlowManager2D : MonoBehaviour
             drag.SetDraggable(draggable);
     }
 
-    public void HandleDrop(GameObject droppedObj, DropZone2D.ZoneType zoneType)
+    public virtual void HandleDrop(GameObject droppedObj, DropZone2D.ZoneType zoneType)
     {
         switch (zoneType)
         {
@@ -426,7 +426,7 @@ public class GameFlowManager2D : MonoBehaviour
     /// </summary>
     /// <param name="keepLastLine">是否保持最后一行显示（true=常驻，false=最后一行也等待后清空）</param>
     /// <param name="lines">要显示的文本行数组</param>
-    IEnumerator ShowMultilineSubtitle(bool keepLastLine = true, params string[] lines)
+    public IEnumerator ShowMultilineSubtitle(bool keepLastLine = true, params string[] lines)
     {
         if (subtitleText == null) yield break;
         if (lines == null || lines.Length == 0) yield break;
@@ -458,7 +458,7 @@ public class GameFlowManager2D : MonoBehaviour
     /// <summary>
     /// 显示字幕
     /// </summary>
-    void ShowSubtitle(string text)
+    public virtual void ShowSubtitle(string text)
     {
         if (subtitleText != null)
         {
