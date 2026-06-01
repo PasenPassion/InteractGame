@@ -1,0 +1,300 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Video;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+
+public class Zone5GameManager : GameFlowManager2D
+{
+    [Header("===== 第五关: 场景精灵 =====")]
+    public GameObject background;
+    public GameObject ricePile1;
+    public GameObject ricePile2;
+    public GameObject ricePile3;
+    public GameObject leftzone;
+    public GameObject rightzone;
+
+    [Header("===== 第五关: 左侧机器 (1-4) =====")]
+    public GameObject[] leftMachines = new GameObject[4];
+
+    [Header("===== 第五关: 右侧机器 (5-8) =====")]
+    public GameObject[] rightMachines = new GameObject[4];
+
+    [Header("===== 第五关: 粒子引导提示 =====")]
+    public ParticleSystem leftHintParticles;
+    public ParticleSystem rightHintParticles;
+    public ParticleSystem ricePileParticles1;
+    public ParticleSystem ricePileParticles2;
+
+    [Header("===== 第五关: 背景音乐 =====")]
+    public AudioSource bgmAudioSource;
+
+    [Header("===== 第五关: 时间设置 =====")]
+    public float fadeDuration = 1.5f;
+    public float shakeDuration = 0.6f;
+    public float shakeInterval = 0.8f;
+
+    private bool stepLeftDone = false;
+    private bool stepRightDone = false;
+
+    private SpriteRenderer ricePile1SR;
+    private SpriteRenderer ricePile2SR;
+    private SpriteRenderer ricePile3SR;
+
+    private Vector3[] leftMachineOrigins = new Vector3[4];
+    private Vector3[] rightMachineOrigins = new Vector3[4];
+
+    protected override void Start()
+    {
+        // 初始化视频
+        SetupTransitionVideo();
+
+        ricePile1SR = ricePile1.GetComponent<SpriteRenderer>();
+        ricePile2SR = ricePile2.GetComponent<SpriteRenderer>();
+        ricePile3SR = ricePile3.GetComponent<SpriteRenderer>();
+
+        ricePile2.SetActive(false);
+        ricePile3.SetActive(false);
+
+        SetAlpha(ricePile1SR, 0f);
+        ricePile1.SetActive(true);
+
+        for (int i = 0; i < 4; i++)
+        {
+            if (leftMachines[i] != null)
+                leftMachineOrigins[i] = leftMachines[i].transform.position;
+            if (rightMachines[i] != null)
+                rightMachineOrigins[i] = rightMachines[i].transform.position;
+        }
+
+        if (subtitleText != null)
+            subtitleText.gameObject.SetActive(false);
+
+        SetDraggable(ricePile1, false);
+        SetDraggable(ricePile2, false);
+
+        ShowSubtitle("你看，这就是我们刚刚在田间收割好的水稻");
+
+        StartCoroutine(FadeInObject(ricePile1, fadeDuration));
+        StartCoroutine(OpeningSubtitleSequence());
+
+        if (ricePileParticles1 != null)
+            ricePileParticles1.gameObject.SetActive(true);
+    }
+
+    private IEnumerator OpeningSubtitleSequence()
+    {
+        yield return new WaitForSeconds(subtitleLineDelay);
+
+        yield return StartCoroutine(ShowMultilineSubtitle(true,
+            "但这里面还惨杂着石子、稻壳等杂物，无法直接食用",
+            "先把它们拖到左边的四台机器里，按顺序加工吧"
+        ));
+
+        yield return new WaitForSeconds(subtitleLineDelay * 2);
+
+        HideSubtitle();
+
+        SetDraggable(ricePile1, true);
+
+        if (leftzone != null)
+        {
+            DropZone2D leftDropZone = leftzone.GetComponent<DropZone2D>();
+            if (leftDropZone != null)
+            {
+                leftDropZone.enabled = true;
+                leftDropZone.playEffectOnHover = true;
+            }
+        }
+
+        if (rightzone != null)
+        {
+            DropZone2D rightDropZone = rightzone.GetComponent<DropZone2D>();
+            if (rightDropZone != null)
+                rightDropZone.enabled = false;
+        }
+    }
+
+    public override void HandleDrop(GameObject droppedObj, DropZone2D.ZoneType zoneType)
+    {
+        switch (zoneType)
+        {
+            case DropZone2D.ZoneType.LeftMachineArea:
+                if (!stepLeftDone && droppedObj == ricePile1)
+                    StartCoroutine(LeftMachineSequence());
+                else
+                    ResetDraggedObject(droppedObj);
+                break;
+
+            case DropZone2D.ZoneType.RightMachineArea:
+                if (stepLeftDone && !stepRightDone && droppedObj == ricePile2)
+                    StartCoroutine(RightMachineSequence());
+                else
+                    ResetDraggedObject(droppedObj);
+                break;
+
+            default:
+                ResetDraggedObject(droppedObj);
+                break;
+        }
+    }
+
+    private IEnumerator LeftMachineSequence()
+    {
+        stepLeftDone = false;
+
+        ricePile1.SetActive(false);
+
+        if (leftHintParticles != null)
+            leftHintParticles.gameObject.SetActive(false);
+
+        Coroutine shake = StartCoroutine(LeftMachineShakeRoutine());
+        Coroutine subtitle = StartCoroutine(LeftMachineSubtitleRoutine());
+        yield return shake;
+        yield return subtitle;
+
+        yield return StartCoroutine(FadeInObject(ricePile2, fadeDuration));
+
+        yield return StartCoroutine(ShowMultilineSubtitle(true,
+            "我们得到了一堆干净许多的糙米，不过它们看起来还有点黄",
+            "快把这些糙米送进右边的机器里，开启最终的美颜抛光工序"
+        ));
+
+        yield return new WaitForSeconds(subtitleLineDelay);
+
+        if (rightHintParticles != null)
+            rightHintParticles.gameObject.SetActive(true);
+        if (ricePileParticles2 != null)
+            ricePileParticles2.gameObject.SetActive(true);
+
+        SetDraggable(ricePile2, true);
+
+        if (leftzone != null)
+        {
+            DropZone2D leftDropZone = leftzone.GetComponent<DropZone2D>();
+            if (leftDropZone != null)
+                leftDropZone.enabled = false;
+        }
+
+        if (rightzone != null)
+        {
+            DropZone2D rightDropZone = rightzone.GetComponent<DropZone2D>();
+            if (rightDropZone != null)
+            {
+                rightDropZone.enabled = true;
+                rightDropZone.playEffectOnHover = true;
+            }
+        }
+
+        stepLeftDone = true;
+    }
+
+    private IEnumerator LeftMachineShakeRoutine()
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            if (leftMachines[i] != null)
+                StartCoroutine(ShakeMachine(leftMachines[i], leftMachineOrigins[i], shakeDuration));
+            yield return new WaitForSeconds(shakeInterval);
+        }
+    }
+
+    private IEnumerator LeftMachineSubtitleRoutine()
+    {
+        yield return new WaitForSeconds(0.3f);
+        ShowSubtitle("机器轰鸣！他们正在进行加工");
+        yield return new WaitForSeconds(2f);
+        ShowSubtitle("这些机器会帮助我们把米堆中的石子和谷壳等杂质过滤掉");
+        yield return new WaitForSeconds(5.5f);
+    }
+
+    private IEnumerator RightMachineSequence()
+    {
+        stepRightDone = false;
+
+        ricePile2.SetActive(false);
+
+        if (rightHintParticles != null)
+            rightHintParticles.gameObject.SetActive(false);
+
+        Coroutine shake = StartCoroutine(RightMachineShakeRoutine());
+        Coroutine subtitle = StartCoroutine(RightMachineSubtitleRoutine());
+        yield return shake;
+        yield return subtitle;
+
+        yield return StartCoroutine(FadeInObject(ricePile3, fadeDuration));
+
+        yield return new WaitForSeconds(fadeDuration + 0.3f);
+
+        ShowSubtitle("看，一堆晶莹剔透、颗粒饱满的优质大米诞生了");
+
+        yield return new WaitForSeconds(4f);
+
+        if (bgmAudioSource != null)
+            yield return StartCoroutine(FadeOutBGM());
+
+        yield return new WaitForSeconds(0.5f);
+
+        // 播放转场视频
+        yield return StartCoroutine(PlayTransitionVideo());
+        stepRightDone = true;
+    }
+
+    private IEnumerator RightMachineShakeRoutine()
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            if (rightMachines[i] != null)
+                StartCoroutine(ShakeMachine(rightMachines[i], rightMachineOrigins[i], shakeDuration));
+            yield return new WaitForSeconds(shakeInterval);
+        }
+    }
+
+    private IEnumerator RightMachineSubtitleRoutine()
+    {
+        ShowSubtitle("一起期待大米的终极华丽变身！");
+        yield return new WaitForSeconds(3f);
+    }
+
+    private IEnumerator ShakeMachine(GameObject machine, Vector3 originalPos, float duration)
+    {
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float decay = 1f - (elapsed / duration);
+            float offsetX = Mathf.Sin(elapsed * 60f) * 0.08f * decay;
+            float offsetY = Mathf.Sin(elapsed * 40f) * 0.04f * decay;
+            machine.transform.position = originalPos + new Vector3(offsetX, offsetY, 0);
+            yield return null;
+        }
+        machine.transform.position = originalPos;
+    }
+
+    private IEnumerator FadeOutBGM()
+    {
+        float startVol = bgmAudioSource != null ? bgmAudioSource.volume : 0f;
+        float fadeOutDuration = 1.5f;
+        float elapsed = 0f;
+
+        while (elapsed < fadeOutDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = elapsed / fadeOutDuration;
+            if (bgmAudioSource != null)
+                bgmAudioSource.volume = Mathf.Lerp(startVol, 0f, t);
+            yield return null;
+        }
+
+        if (bgmAudioSource != null)
+            bgmAudioSource.Stop();
+    }
+
+    private void SetAlpha(SpriteRenderer sr, float alpha)
+    {
+        if (sr == null) return;
+        Color c = sr.color;
+        c.a = alpha;
+        sr.color = c;
+    }
+}
