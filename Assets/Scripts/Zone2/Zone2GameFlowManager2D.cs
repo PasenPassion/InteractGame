@@ -201,12 +201,10 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
 
         // 显示字幕（此时另一株秧苗不可拖拽）
         yield return StartCoroutine(ShowSubtitleAndWait("整个田野都披上了翠绿的新装，稻浪轻摇，满眼都是希望", subtitleLineDelay));
-
-        // 播放视频前显示新字幕
-        yield return StartCoroutine(ShowSubtitleAndWait("然而……阳光和雨露滋养着稻苗，也唤醒了不速之客", subtitleLineDelay));
-
         // 注意：这里是最后一株，不需要恢复交互，直接播放视频
-        yield return StartCoroutine(PlayTransitionVideo());
+        StartCoroutine(PlayTransitionVideo());
+        StartCoroutine(ShowSubtitleAndWait("然而……阳光和雨露滋养着稻苗，也唤醒了不速之客", subtitleLineDelay));
+
         rightFieldPlanted = true;
     }
 

@@ -68,7 +68,6 @@ public class StartSceneController : MonoBehaviour
             transitionVideoPlayer.playOnAwake = false;
             transitionVideoPlayer.renderMode = VideoRenderMode.RenderTexture;
             transitionVideoPlayer.targetTexture = transitionRT;
-            transitionVideoPlayer.audioOutputMode = VideoAudioOutputMode.None;
             transitionVideoPlayer.skipOnDrop = true;
             transitionVideoPlayer.loopPointReached += OnTransitionVideoFinished;
             transitionVideoPlayer.Prepare();

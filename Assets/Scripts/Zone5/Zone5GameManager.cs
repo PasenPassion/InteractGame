@@ -26,8 +26,6 @@ public class Zone5GameManager : GameFlowManager2D
     public ParticleSystem ricePileParticles1;
     public ParticleSystem ricePileParticles2;
 
-    [Header("===== 第五关: 背景音乐 =====")]
-    public AudioSource bgmAudioSource;
 
     [Header("===== 第五关: 时间设置 =====")]
     public float fadeDuration = 1.5f;
@@ -230,8 +228,10 @@ public class Zone5GameManager : GameFlowManager2D
 
         yield return new WaitForSeconds(4f);
 
-        if (bgmAudioSource != null)
-            yield return StartCoroutine(FadeOutBGM());
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopBGMAndDestroy();
+        }
 
         yield return new WaitForSeconds(0.5f);
 
@@ -271,24 +271,6 @@ public class Zone5GameManager : GameFlowManager2D
         machine.transform.position = originalPos;
     }
 
-    private IEnumerator FadeOutBGM()
-    {
-        float startVol = bgmAudioSource != null ? bgmAudioSource.volume : 0f;
-        float fadeOutDuration = 1.5f;
-        float elapsed = 0f;
-
-        while (elapsed < fadeOutDuration)
-        {
-            elapsed += Time.deltaTime;
-            float t = elapsed / fadeOutDuration;
-            if (bgmAudioSource != null)
-                bgmAudioSource.volume = Mathf.Lerp(startVol, 0f, t);
-            yield return null;
-        }
-
-        if (bgmAudioSource != null)
-            bgmAudioSource.Stop();
-    }
 
     private void SetAlpha(SpriteRenderer sr, float alpha)
     {
