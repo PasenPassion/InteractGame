@@ -15,6 +15,9 @@ public class DragDrop2D : MonoBehaviour
     [Header("拖拽设置")]
     public float dragAlpha = 0.7f;
 
+    string dragStartSfxName = "pop_down";   // 开始拖拽音效名称
+    string dropOnZoneSfxName = "pop_up";    // 放到触发区音效名称
+
     // 当前悬停的触发区域（用于粒子特效）
     private DropZone2D currentHoverZone;
 
@@ -29,6 +32,10 @@ public class DragDrop2D : MonoBehaviour
     void OnMouseDown()
     {
         if (!isDraggable) return;
+
+        // 播放开始拖拽音效
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(dragStartSfxName);
 
         Vector3 mousePos = GetMouseWorldPos();
         offset = transform.position - mousePos;
@@ -133,6 +140,10 @@ public class DragDrop2D : MonoBehaviour
                 DropZone2D dropZone = col.GetComponent<DropZone2D>();
                 if (dropZone != null)
                 {
+                    // 播放放到触发区音效
+                    if (AudioManager.Instance != null)
+                        AudioManager.Instance.PlaySFX(dropOnZoneSfxName);
+
                     dropZone.OnObjectDropped(this.gameObject);
                     return;
                 }
@@ -151,7 +162,9 @@ public class DragDrop2D : MonoBehaviour
     public void SetDraggable(bool draggable)
     {
         isDraggable = draggable;
-        GetComponent<Collider2D>().enabled = draggable;
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null)
+            col.enabled = draggable;
     }
 
     void OnDestroy()

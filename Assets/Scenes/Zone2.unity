@@ -287,7 +287,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 146532341}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: d4432a9af15ac8745a9aa1343133ec12, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: ca84c32e6f892b54fbc52e9e627f0b50, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -1370,7 +1370,7 @@ MonoBehaviour:
   transitionVideoPlayer: {fileID: 146532342}
   transitionRawImage: {fileID: 66261397}
   nextSceneName: Zone3
-  subtitleLineDelay: 2.5
+  subtitleLineDelay: 3.5
   threshold: 0
   riceSeedling1: {fileID: 1708751202}
   riceSeedling2: {fileID: 1083754641}
@@ -1800,7 +1800,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -1
-  m_Sprite: {fileID: 21300000, guid: a17ab8f743333f64cb49bd140d7efc6d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6bdf9c2363b283f4c8642081585ced1e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

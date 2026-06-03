@@ -1,11 +1,31 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+
+/// <summary>
+/// 音效数据类：包含音效名称和对应的音频剪辑
+/// </summary>
+[System.Serializable]
+public class SFXData
+{
+    public string name;         // 音效名称（唯一标识）
+    public AudioClip clip;      // 音效音频剪辑
+}
 
 public class AudioManager : MonoBehaviour
 {
     [Header("===== 音频源 =====")]
     public AudioSource bgmSource;      // 背景音乐播放器
     public AudioSource voiceSource;    // 配音播放器
+    public AudioSource sfxSource;      // 音效播放器
+
+    [Header("===== 音量设置 =====")]
+    [Range(0f, 1f)]
+    public float bgmMaxVolume = 0.8f;      // 背景音乐最高音量
+    [Range(0f, 1f)]
+    public float voiceMaxVolume = 1f;      // 配音最高音量
+    [Range(0f, 1f)]
+    public float sfxMaxVolume = 0.9f;      // 音效最高音量
 
     [Header("===== 背景音乐 =====")]
     public AudioClip bgmClip;           // 背景音乐
@@ -20,6 +40,10 @@ public class AudioManager : MonoBehaviour
     public AudioClip[] level5Voices;    // 第五关配音
     public AudioClip[] level6Voices;    // 第六关配音
 
+    [Header("===== 音效列表 =====")]
+    public SFXData[] sfxList;           // 音效列表（名称 + 音频）
+
+    private Dictionary<string, AudioClip> sfxDict;  // 音效名称到音频的映射字典
     private static AudioManager instance;
     public static AudioManager Instance
     {
@@ -54,15 +78,27 @@ public class AudioManager : MonoBehaviour
             bgmSource = gameObject.AddComponent<AudioSource>();
         if (voiceSource == null)
             voiceSource = gameObject.AddComponent<AudioSource>();
+        if (sfxSource == null)
+            sfxSource = gameObject.AddComponent<AudioSource>();
 
         // 配置背景音乐播放器
         bgmSource.loop = true;
         bgmSource.playOnAwake = false;
         bgmSource.clip = bgmClip;
+        bgmSource.volume = 0f;
 
         // 配置配音播放器
         voiceSource.loop = false;
         voiceSource.playOnAwake = false;
+        voiceSource.volume = voiceMaxVolume;
+
+        // 配置音效播放器
+        sfxSource.loop = false;
+        sfxSource.playOnAwake = false;
+        sfxSource.volume = sfxMaxVolume;
+
+        // 初始化音效字典
+        InitSFXDict();
     }
 
     private void Start()
@@ -71,7 +107,31 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 播放背景音乐（渐显）
+    /// 初始化音效字典，将数组转换为 Dictionary 以便快速查找
+    /// </summary>
+    private void InitSFXDict()
+    {
+        sfxDict = new Dictionary<string, AudioClip>();
+        if (sfxList == null) return;
+
+        foreach (var sfx in sfxList)
+        {
+            if (sfx != null && !string.IsNullOrEmpty(sfx.name) && sfx.clip != null)
+            {
+                if (!sfxDict.ContainsKey(sfx.name))
+                {
+                    sfxDict.Add(sfx.name, sfx.clip);
+                }
+                else
+                {
+                    Debug.LogWarning($"音效名称重复：{sfx.name}，已跳过");
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 播放背景音乐（渐显到最高音量）
     /// </summary>
     public void PlayBGM()
     {
@@ -81,7 +141,7 @@ public class AudioManager : MonoBehaviour
         {
             bgmSource.volume = 0f;
             bgmSource.Play();
-            StartCoroutine(FadeBGMVolume(0f, 1f, bgmFadeInDuration));
+            StartCoroutine(FadeBGMVolume(0f, bgmMaxVolume, bgmFadeInDuration));
         }
     }
 
@@ -96,7 +156,6 @@ public class AudioManager : MonoBehaviour
 
     private IEnumerator StopBGMAndDestroyCoroutine()
     {
-        // 渐隐背景音乐
         float startVol = bgmSource.volume;
         float elapsed = 0f;
 
@@ -110,14 +169,9 @@ public class AudioManager : MonoBehaviour
 
         bgmSource.Stop();
         bgmSource.volume = 0f;
-
-        // 销毁整个 AudioManager 物体
         Destroy(gameObject);
     }
 
-    /// <summary>
-    /// 渐变背景音乐音量
-    /// </summary>
     private IEnumerator FadeBGMVolume(float from, float to, float duration)
     {
         float elapsed = 0f;
@@ -150,9 +204,6 @@ public class AudioManager : MonoBehaviour
         voiceSource.Play();
     }
 
-    /// <summary>
-    /// 获取配音剪辑
-    /// </summary>
     private AudioClip GetVoiceClip(int level, int index)
     {
         switch (level)
@@ -186,11 +237,55 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
+    /// 播放音效（通过音效名称）
+    /// </summary>
+    /// <param name="sfxName">音效名称（对应 SFXData 中的 name）</param>
+    public void PlaySFX(string sfxName)
+    {
+        if (string.IsNullOrEmpty(sfxName))
+        {
+            Debug.LogWarning("音效名称为空");
+            return;
+        }
+
+        if (sfxDict == null || !sfxDict.TryGetValue(sfxName, out AudioClip clip))
+        {
+            Debug.LogWarning($"音效不存在：{sfxName}");
+            return;
+        }
+
+        if (clip == null)
+        {
+            Debug.LogWarning($"音效剪辑为空：{sfxName}");
+            return;
+        }
+
+        sfxSource.PlayOneShot(clip);
+    }
+
+    /// <summary>
+    /// 播放音效（通过 AudioClip，保留旧接口）
+    /// </summary>
+    public void PlaySFX(AudioClip clip)
+    {
+        if (clip == null || sfxSource == null) return;
+        sfxSource.PlayOneShot(clip);
+    }
+
+    /// <summary>
     /// 检查配音是否正在播放
     /// </summary>
     public bool IsVoicePlaying()
     {
         return voiceSource.isPlaying;
+    }
+
+    /// <summary>
+    /// 检查音效是否正在播放
+    /// </summary>
+    public bool IsSFXPlaying()
+    {
+        return sfxSource.isPlaying;
     }
 
     /// <summary>
@@ -202,12 +297,20 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
+    /// 停止当前音效
+    /// </summary>
+    public void StopSFX()
+    {
+        sfxSource.Stop();
+    }
+
+    /// <summary>
     /// 设置背景音乐音量
     /// </summary>
     public void SetBGMVolume(float volume)
     {
         if (bgmSource != null)
-            bgmSource.volume = Mathf.Clamp01(volume);
+            bgmSource.volume = Mathf.Clamp01(volume) * bgmMaxVolume;
     }
 
     /// <summary>
@@ -216,6 +319,15 @@ public class AudioManager : MonoBehaviour
     public void SetVoiceVolume(float volume)
     {
         if (voiceSource != null)
-            voiceSource.volume = Mathf.Clamp01(volume);
+            voiceSource.volume = Mathf.Clamp01(volume) * voiceMaxVolume;
+    }
+
+    /// <summary>
+    /// 设置音效音量
+    /// </summary>
+    public void SetSFXVolume(float volume)
+    {
+        if (sfxSource != null)
+            sfxSource.volume = Mathf.Clamp01(volume) * sfxMaxVolume;
     }
 }

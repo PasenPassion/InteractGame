@@ -46,12 +46,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bgmSource: {fileID: 0}
   voiceSource: {fileID: 0}
+  sfxSource: {fileID: 0}
+  bgmMaxVolume: 0.7
+  voiceMaxVolume: 1
+  sfxMaxVolume: 1
   bgmClip: {fileID: 8300000, guid: 2944431201acf674396b0aff32c9392f, type: 3}
-  bgmFadeInDuration: 2
-  bgmFadeOutDuration: 1.5
+  bgmFadeInDuration: 3
+  bgmFadeOutDuration: 3
   level1Voices: []
   level2Voices: []
   level3Voices: []
   level4Voices: []
   level5Voices: []
   level6Voices: []
+  sfxList:
+  - name: pop_down
+    clip: {fileID: 8300000, guid: 542c18af567b30f45b02096c855c9ea4, type: 3}
+  - name: pop_up
+    clip: {fileID: 8300000, guid: a0cfa135bb00e09499dd969697a29190, type: 3}

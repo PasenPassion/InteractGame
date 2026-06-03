@@ -84,14 +84,10 @@ public class Zone5GameManager : GameFlowManager2D
     {
         yield return new WaitForSeconds(subtitleLineDelay);
 
-        yield return StartCoroutine(ShowMultilineSubtitle(true,
+        yield return StartCoroutine(ShowMultilineSubtitle(false,
             "但这里面还惨杂着石子、稻壳等杂物，无法直接食用",
             "先把它们拖到左边的四台机器里，按顺序加工吧"
         ));
-
-        yield return new WaitForSeconds(subtitleLineDelay * 2);
-
-        HideSubtitle();
 
         SetDraggable(ricePile1, true);
 
@@ -151,14 +147,13 @@ public class Zone5GameManager : GameFlowManager2D
         yield return shake;
         yield return subtitle;
 
-        yield return StartCoroutine(FadeInObject(ricePile2, fadeDuration));
+        StartCoroutine(FadeInObject(ricePile2, fadeDuration));
 
-        yield return StartCoroutine(ShowMultilineSubtitle(true,
+        yield return StartCoroutine(ShowMultilineSubtitle(false,
             "我们得到了一堆干净许多的糙米，不过它们看起来还有点黄",
             "快把这些糙米送进右边的机器里，开启最终的美颜抛光工序"
         ));
 
-        yield return new WaitForSeconds(subtitleLineDelay);
 
         if (rightHintParticles != null)
             rightHintParticles.gameObject.SetActive(true);
@@ -222,7 +217,6 @@ public class Zone5GameManager : GameFlowManager2D
 
         yield return StartCoroutine(FadeInObject(ricePile3, fadeDuration));
 
-        yield return new WaitForSeconds(fadeDuration + 0.3f);
 
         ShowSubtitle("看，一堆晶莹剔透、颗粒饱满的优质大米诞生了");
 
