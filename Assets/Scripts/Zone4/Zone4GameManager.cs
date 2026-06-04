@@ -12,28 +12,23 @@ public class Zone4GameManager : GameFlowManager2D
     public GameObject sickle;
     public GameObject farmerWithSickle;
 
-    [Header("===== 第四关: 转场视频 =====")]
-    public VideoPlayer transitionVideoPlayer;
-    public RawImage transitionRawImage;
-
     [Header("===== 第四关: 时间设置 =====")]
     public float fadeDuration = 1.5f;
-    [Range(0, 1)]
-    public float threshold = 0.1f;
 
     private bool stepSickleToFarmerDone = false;
     private bool stepToRiceFieldDone = false;
 
     private SpriteRenderer farmerSR;
     private SpriteRenderer sickleSR;
-
-    private RenderTexture transitionRT;
-    private Material defaultRawImageMaterial;
     private Vector3 farmerOriginalPos;
-    BoxCollider2D BG;
+    private BoxCollider2D BG;
 
-    new void Start()
+    protected override void Start()
     {
+        // 不调用 base.Start()，因为第四关有独立的初始化逻辑
+        // 但需要初始化视频相关
+        SetupTransitionVideo();
+
         farmerOriginalPos = farmer.transform.position;
 
         farmerSR = farmer.GetComponent<SpriteRenderer>();
@@ -43,11 +38,8 @@ public class Zone4GameManager : GameFlowManager2D
         SetAlpha(sickleSR, 0f);
 
         farmer.SetActive(true);
-        {
-            sickle.SetActive(true);
-            DragDrop2D drag = sickle.GetComponent<DragDrop2D>();
-            drag.SetDraggable(false);
-        }
+        sickle.SetActive(true);
+        SetDraggable(sickle, false);
 
         BG = background.GetComponent<BoxCollider2D>();
         BG.enabled = false;
@@ -60,57 +52,18 @@ public class Zone4GameManager : GameFlowManager2D
 
         ShowSubtitle("金黄饱满的稻穗已经就位，迫不及待要颗粒归仓了！");
 
-        StartCoroutine(FadeInSpriteOverTime(farmerSR, farmer, fadeDuration));
-        StartCoroutine(FadeInSpriteOverTime(sickleSR, sickle, fadeDuration));
+        StartCoroutine(FadeInObject(farmer, fadeDuration));
+        StartCoroutine(FadeInObject(sickle, fadeDuration));
 
         StartCoroutine(FirstSubtitleSequence());
-
-        SetupTransitionVideo();
     }
 
-    void SetupTransitionVideo()
-    {
-        transitionRT = new RenderTexture(1920, 1080, 0, RenderTextureFormat.ARGB32);
-        transitionRT.Create();
-
-        if (transitionVideoPlayer != null)
-        {
-            transitionVideoPlayer.isLooping = false;
-            transitionVideoPlayer.playOnAwake = false;
-            transitionVideoPlayer.renderMode = VideoRenderMode.RenderTexture;
-            transitionVideoPlayer.targetTexture = transitionRT;
-            transitionVideoPlayer.audioOutputMode = VideoAudioOutputMode.Direct;
-            transitionVideoPlayer.skipOnDrop = true;
-            transitionVideoPlayer.loopPointReached += OnTransitionVideoFinished;
-            transitionVideoPlayer.Prepare();
-        }
-
-        if (transitionRawImage != null)
-        {
-            transitionRawImage.gameObject.SetActive(false);
-            transitionRawImage.texture = transitionRT;
-
-            defaultRawImageMaterial = transitionRawImage.material;
-
-            Shader shader = Resources.Load<Shader>("Shaders/BlackToTransparent");
-            if (shader != null)
-            {
-                Material mat = new Material(shader);
-                mat.SetFloat("_Threshold", threshold);
-                transitionRawImage.material = mat;
-            }
-        }
-    }
-
-    IEnumerator FirstSubtitleSequence()
+    private IEnumerator FirstSubtitleSequence()
     {
         yield return new WaitForSeconds(subtitleLineDelay);
 
         ShowSubtitle("田埂上的朋友需要你的帮助。把这把锋利的镰刀递给他吧！");
-
-        DragDrop2D drag = sickle.GetComponent<DragDrop2D>();
-        if (drag != null)
-            drag.SetDraggable(true);
+        SetDraggable(sickle, true);
     }
 
     public override void HandleDrop(GameObject droppedObj, DropZone2D.ZoneType zoneType)
@@ -141,7 +94,7 @@ public class Zone4GameManager : GameFlowManager2D
         }
     }
 
-    IEnumerator SickleToFarmerSequence()
+    private IEnumerator SickleToFarmerSequence()
     {
         stepSickleToFarmerDone = false;
 
@@ -179,13 +132,13 @@ public class Zone4GameManager : GameFlowManager2D
         yield return null;
     }
 
-    IEnumerator FarmerToRiceFieldSequence()
+    private IEnumerator FarmerToRiceFieldSequence()
     {
         stepToRiceFieldDone = false;
 
         farmerWithSickle.SetActive(false);
 
-        ShowSubtitle("");
+        HideSubtitle();
 
         yield return new WaitForSeconds(0.5f);
 
@@ -203,55 +156,11 @@ public class Zone4GameManager : GameFlowManager2D
         stepToRiceFieldDone = true;
     }
 
-    void OnTransitionVideoFinished(VideoPlayer vp)
-    {
-        SceneManager.LoadScene("Zone5");
-    }
-
-    void ResetDraggedObject(GameObject obj)
-    {
-        DragDrop2D drag = obj.GetComponent<DragDrop2D>();
-        if (drag != null)
-            drag.ResetPosition();
-    }
-
-    IEnumerator FadeInSpriteOverTime(SpriteRenderer sr, GameObject targetObj, float duration)
-    {
-        targetObj.SetActive(true);
-
-        Color color = sr.color;
-        color.a = 0f;
-        sr.color = color;
-
-        float elapsedTime = 0f;
-        while (elapsedTime < duration)
-        {
-            elapsedTime += Time.deltaTime;
-            float alpha = Mathf.Clamp01(elapsedTime / duration);
-            sr.color = new Color(color.r, color.g, color.b, alpha);
-            yield return null;
-        }
-
-        sr.color = new Color(color.r, color.g, color.b, 1f);
-    }
-
-    void SetAlpha(SpriteRenderer sr, float alpha)
+    private void SetAlpha(SpriteRenderer sr, float alpha)
     {
         if (sr == null) return;
         Color c = sr.color;
         c.a = alpha;
         sr.color = c;
-    }
-
-    void OnDestroy()
-    {
-        if (transitionVideoPlayer != null)
-            transitionVideoPlayer.loopPointReached -= OnTransitionVideoFinished;
-
-        if (transitionRT != null)
-        {
-            transitionRT.Release();
-            Destroy(transitionRT);
-        }
     }
 }
