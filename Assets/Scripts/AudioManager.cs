@@ -3,47 +3,47 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ÒôĞ§Êı¾İÀà£º°üº¬ÒôĞ§Ãû³ÆºÍ¶ÔÓ¦µÄÒôÆµ¼ô¼­
+/// ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½ï¿½à£ºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ÆºÍ¶ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½ï¿½ï¿½
 /// </summary>
 [System.Serializable]
 public class SFXData
 {
-    public string name;         // ÒôĞ§Ãû³Æ£¨Î¨Ò»±êÊ¶£©
-    public AudioClip clip;      // ÒôĞ§ÒôÆµ¼ô¼­
+    public string name;         // ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½Æ£ï¿½Î¨Ò»ï¿½ï¿½Ê¶ï¿½ï¿½
+    public AudioClip clip;      // ï¿½ï¿½Ğ§ï¿½ï¿½Æµï¿½ï¿½ï¿½ï¿½
 }
 
 public class AudioManager : MonoBehaviour
 {
-    [Header("===== ÒôÆµÔ´ =====")]
-    public AudioSource bgmSource;      // ±³¾°ÒôÀÖ²¥·ÅÆ÷
-    public AudioSource voiceSource;    // ÅäÒô²¥·ÅÆ÷
-    public AudioSource sfxSource;      // ÒôĞ§²¥·ÅÆ÷
+    [Header("===== ï¿½ï¿½ÆµÔ´ =====")]
+    public AudioSource bgmSource;      // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö²ï¿½ï¿½ï¿½ï¿½ï¿½
+    public AudioSource voiceSource;    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    public AudioSource sfxSource;      // ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-    [Header("===== ÒôÁ¿ÉèÖÃ =====")]
+    [Header("===== ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ =====")]
     [Range(0f, 1f)]
-    public float bgmMaxVolume = 0.8f;      // ±³¾°ÒôÀÖ×î¸ßÒôÁ¿
+    public float bgmMaxVolume = 0.8f;      // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     [Range(0f, 1f)]
-    public float voiceMaxVolume = 1f;      // ÅäÒô×î¸ßÒôÁ¿
+    public float voiceMaxVolume = 1f;      // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     [Range(0f, 1f)]
-    public float sfxMaxVolume = 0.9f;      // ÒôĞ§×î¸ßÒôÁ¿
+    public float sfxMaxVolume = 0.9f;      // ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-    [Header("===== ±³¾°ÒôÀÖ =====")]
-    public AudioClip bgmClip;           // ±³¾°ÒôÀÖ
-    public float bgmFadeInDuration = 2f;   // ÒôÀÖ½¥ÏÔÊ±¼ä
-    public float bgmFadeOutDuration = 1.5f; // ÒôÀÖ½¥ÒşÊ±¼ä
+    [Header("===== ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ =====")]
+    public AudioClip bgmClip;           // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    public float bgmFadeInDuration = 2f;   // ï¿½ï¿½ï¿½Ö½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
+    public float bgmFadeOutDuration = 1.5f; // ï¿½ï¿½ï¿½Ö½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
 
-    [Header("===== ÅäÒôÁĞ±í£¨°´¹Ø¿¨·Ö×é£©=====")]
-    public AudioClip[] level1Voices;    // µÚÒ»¹ØÅäÒô
-    public AudioClip[] level2Voices;    // µÚ¶ş¹ØÅäÒô
-    public AudioClip[] level3Voices;    // µÚÈı¹ØÅäÒô
-    public AudioClip[] level4Voices;    // µÚËÄ¹ØÅäÒô
-    public AudioClip[] level5Voices;    // µÚÎå¹ØÅäÒô
-    public AudioClip[] level6Voices;    // µÚÁù¹ØÅäÒô
+    [Header("===== ï¿½ï¿½ï¿½ï¿½ï¿½Ğ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¿ï¿½ï¿½ï¿½ï¿½é£©=====")]
+    public AudioClip[] level1Voices;    // ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    public AudioClip[] level2Voices;    // ï¿½Ú¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    public AudioClip[] level3Voices;    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    public AudioClip[] level4Voices;    // ï¿½ï¿½ï¿½Ä¹ï¿½ï¿½ï¿½ï¿½ï¿½
+    public AudioClip[] level5Voices;    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    public AudioClip[] level6Voices;    // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-    [Header("===== ÒôĞ§ÁĞ±í =====")]
-    public SFXData[] sfxList;           // ÒôĞ§ÁĞ±í£¨Ãû³Æ + ÒôÆµ£©
+    [Header("===== ï¿½ï¿½Ğ§ï¿½Ğ±ï¿½ =====")]
+    public SFXData[] sfxList;           // ï¿½ï¿½Ğ§ï¿½Ğ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ + ï¿½ï¿½Æµï¿½ï¿½
 
-    private Dictionary<string, AudioClip> sfxDict;  // ÒôĞ§Ãû³Æµ½ÒôÆµµÄÓ³Éä×Öµä
+    private Dictionary<string, AudioClip> sfxDict;  // ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½Æµï¿½ï¿½ï¿½Æµï¿½ï¿½Ó³ï¿½ï¿½ï¿½Öµï¿½
     private static AudioManager instance;
     public static AudioManager Instance
     {
@@ -54,9 +54,13 @@ public class AudioManager : MonoBehaviour
                 instance = FindObjectOfType<AudioManager>();
                 if (instance == null)
                 {
-                    GameObject go = new GameObject("AudioManager");
-                    instance = go.AddComponent<AudioManager>();
-                    DontDestroyOnLoad(go);
+                    GameObject prefab = Resources.Load<GameObject>("Prefabs/AudioManager");
+                    if (prefab != null)
+                    {
+                        GameObject go = Object.Instantiate(prefab);
+                        instance = go.GetComponent<AudioManager>();
+                        DontDestroyOnLoad(go);
+                    }
                 }
             }
             return instance;
@@ -73,7 +77,7 @@ public class AudioManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
 
-        // ³õÊ¼»¯ÒôÆµÔ´
+        // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ÆµÔ´
         if (bgmSource == null)
             bgmSource = gameObject.AddComponent<AudioSource>();
         if (voiceSource == null)
@@ -81,23 +85,23 @@ public class AudioManager : MonoBehaviour
         if (sfxSource == null)
             sfxSource = gameObject.AddComponent<AudioSource>();
 
-        // ÅäÖÃ±³¾°ÒôÀÖ²¥·ÅÆ÷
+        // ï¿½ï¿½ï¿½Ã±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö²ï¿½ï¿½ï¿½ï¿½ï¿½
         bgmSource.loop = true;
         bgmSource.playOnAwake = false;
         bgmSource.clip = bgmClip;
         bgmSource.volume = 0f;
 
-        // ÅäÖÃÅäÒô²¥·ÅÆ÷
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         voiceSource.loop = false;
         voiceSource.playOnAwake = false;
         voiceSource.volume = voiceMaxVolume;
 
-        // ÅäÖÃÒôĞ§²¥·ÅÆ÷
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         sfxSource.loop = false;
         sfxSource.playOnAwake = false;
         sfxSource.volume = sfxMaxVolume;
 
-        // ³õÊ¼»¯ÒôĞ§×Öµä
+        // ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½Öµï¿½
         InitSFXDict();
     }
 
@@ -107,7 +111,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ³õÊ¼»¯ÒôĞ§×Öµä£¬½«Êı×é×ª»»Îª Dictionary ÒÔ±ã¿ìËÙ²éÕÒ
+    /// ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½Öµä£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×ªï¿½ï¿½Îª Dictionary ï¿½Ô±ï¿½ï¿½ï¿½Ù²ï¿½ï¿½ï¿½
     /// </summary>
     private void InitSFXDict()
     {
@@ -124,18 +128,23 @@ public class AudioManager : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning($"ÒôĞ§Ãû³ÆÖØ¸´£º{sfx.name}£¬ÒÑÌø¹ı");
+                    Debug.LogWarning($"ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½ï¿½Ø¸ï¿½ï¿½ï¿½{sfx.name}ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
                 }
             }
         }
     }
 
     /// <summary>
-    /// ²¥·Å±³¾°ÒôÀÖ£¨½¥ÏÔµ½×î¸ßÒôÁ¿£©
+    /// ï¿½ï¿½ï¿½Å±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö£ï¿½ï¿½ï¿½ï¿½Ôµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     /// </summary>
     public void PlayBGM()
     {
-        if (bgmSource == null || bgmClip == null) return;
+        if (bgmSource == null) return;
+
+        if (bgmClip == null)
+            bgmClip = Resources.Load<AudioClip>("Audios/æ¸¸æˆèƒŒæ™¯éŸ³-æ— é™å¾ªç¯(1)");
+
+        if (bgmClip == null) return;
 
         if (!bgmSource.isPlaying)
         {
@@ -146,7 +155,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Í£Ö¹±³¾°ÒôÀÖ£¨½¥ÒşºóÏú»ÙÎïÌå£©
+    /// Í£Ö¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½å£©
     /// </summary>
     public void StopBGMAndDestroy()
     {
@@ -186,16 +195,16 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·ÅÅäÒô£¨¸ù¾İ¹Ø¿¨ºÍË÷Òı£©
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½İ¹Ø¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     /// </summary>
-    /// <param name="level">¹Ø¿¨±àºÅ£¨1-6£©</param>
-    /// <param name="index">¸Ã¹Ø¿¨µÄÅäÒôË÷Òı</param>
+    /// <param name="level">ï¿½Ø¿ï¿½ï¿½ï¿½Å£ï¿½1-6ï¿½ï¿½</param>
+    /// <param name="index">ï¿½Ã¹Ø¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½</param>
     public void PlayVoice(int level, int index)
     {
         AudioClip clip = GetVoiceClip(level, index);
         if (clip == null)
         {
-            Debug.LogWarning($"ÅäÒô²»´æÔÚ£ºµÚ{level}¹Ø£¬Ë÷Òı{index}");
+            Debug.LogWarning($"ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú£ï¿½ï¿½ï¿½{level}ï¿½Ø£ï¿½ï¿½ï¿½ï¿½ï¿½{index}");
             return;
         }
 
@@ -237,26 +246,26 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·ÅÒôĞ§£¨Í¨¹ıÒôĞ§Ãû³Æ£©
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½Æ£ï¿½
     /// </summary>
-    /// <param name="sfxName">ÒôĞ§Ãû³Æ£¨¶ÔÓ¦ SFXData ÖĞµÄ name£©</param>
+    /// <param name="sfxName">ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½Æ£ï¿½ï¿½ï¿½Ó¦ SFXData ï¿½Ğµï¿½ nameï¿½ï¿½</param>
     public void PlaySFX(string sfxName)
     {
         if (string.IsNullOrEmpty(sfxName))
         {
-            Debug.LogWarning("ÒôĞ§Ãû³ÆÎª¿Õ");
+            Debug.LogWarning("ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½");
             return;
         }
 
         if (sfxDict == null || !sfxDict.TryGetValue(sfxName, out AudioClip clip))
         {
-            Debug.LogWarning($"ÒôĞ§²»´æÔÚ£º{sfxName}");
+            Debug.LogWarning($"ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½ï¿½Ú£ï¿½{sfxName}");
             return;
         }
 
         if (clip == null)
         {
-            Debug.LogWarning($"ÒôĞ§¼ô¼­Îª¿Õ£º{sfxName}");
+            Debug.LogWarning($"ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½Îªï¿½Õ£ï¿½{sfxName}");
             return;
         }
 
@@ -264,7 +273,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·ÅÒôĞ§£¨Í¨¹ı AudioClip£¬±£Áô¾É½Ó¿Ú£©
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½Í¨ï¿½ï¿½ AudioClipï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É½Ó¿Ú£ï¿½
     /// </summary>
     public void PlaySFX(AudioClip clip)
     {
@@ -273,7 +282,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼ì²éÅäÒôÊÇ·ñÕıÔÚ²¥·Å
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ï¿½ï¿½ï¿½Ú²ï¿½ï¿½ï¿½
     /// </summary>
     public bool IsVoicePlaying()
     {
@@ -281,7 +290,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼ì²éÒôĞ§ÊÇ·ñÕıÔÚ²¥·Å
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½Ç·ï¿½ï¿½ï¿½ï¿½Ú²ï¿½ï¿½ï¿½
     /// </summary>
     public bool IsSFXPlaying()
     {
@@ -289,7 +298,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Í£Ö¹µ±Ç°ÅäÒô
+    /// Í£Ö¹ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½
     /// </summary>
     public void StopVoice()
     {
@@ -297,7 +306,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Í£Ö¹µ±Ç°ÒôĞ§
+    /// Í£Ö¹ï¿½ï¿½Ç°ï¿½ï¿½Ğ§
     /// </summary>
     public void StopSFX()
     {
@@ -305,7 +314,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÉèÖÃ±³¾°ÒôÀÖÒôÁ¿
+    /// ï¿½ï¿½ï¿½Ã±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     /// </summary>
     public void SetBGMVolume(float volume)
     {
@@ -314,7 +323,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÉèÖÃÅäÒôÒôÁ¿
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     /// </summary>
     public void SetVoiceVolume(float volume)
     {
@@ -323,7 +332,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÉèÖÃÒôĞ§ÒôÁ¿
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½
     /// </summary>
     public void SetSFXVolume(float volume)
     {

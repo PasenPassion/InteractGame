@@ -1,4 +1,4 @@
-    using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,8 +15,9 @@ public class UI_panel : MonoBehaviour
     private GameObject panelRoot;
     private Button returnButton;
     private Button keepOnButton;
-
+    private bool escEnabled = true;
     private Dictionary<DragDrop2D, bool> savedDragStates = new Dictionary<DragDrop2D, bool>();
+
 
     private void Awake()
     {
@@ -27,6 +28,7 @@ public class UI_panel : MonoBehaviour
         }
         instance = this;
         DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += OnSceneLoaded;
 
         Canvas canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -55,10 +57,25 @@ public class UI_panel : MonoBehaviour
 
         panelRoot.SetActive(false);
     }
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        escEnabled = scene.name != "StartScene";
+
+        if (scene.name == "StartScene")
+        {
+            AudioManager am = FindObjectOfType<AudioManager>();
+            if (am != null && am.bgmSource != null)
+                am.bgmSource.Stop();
+        }
+        else
+        {
+            AudioManager.Instance?.PlayBGM();
+        }
+    }
 
     private void Update()
     {
-        if (Input.GetKeyDown(toggleKey))
+        if (Input.GetKeyDown(toggleKey) && escEnabled)
             ToggleUI();
     }
 
@@ -68,12 +85,12 @@ public class UI_panel : MonoBehaviour
 
         bool isOpen = !panelRoot.activeSelf;
         panelRoot.SetActive(isOpen);
-        Time.timeScale = isOpen ? 0f : 1f;
 
         DragDrop2D[] draggables = FindObjectsByType<DragDrop2D>(FindObjectsSortMode.None);
 
         if (isOpen)
         {
+            AudioManager.Instance?.PlaySFX("pop_up");
             savedDragStates.Clear();
             foreach (var d in draggables)
             {
@@ -83,6 +100,7 @@ public class UI_panel : MonoBehaviour
         }
         else
         {
+            AudioManager.Instance?.PlaySFX("pop_down");
             foreach (var d in draggables)
             {
                 if (savedDragStates.TryGetValue(d, out bool wasDraggable))
@@ -106,12 +124,14 @@ public class UI_panel : MonoBehaviour
 
     public void ReturnToStart()
     {
-        Time.timeScale = 1f;
+        AudioManager.Instance?.PlaySFX("pop_up");
+        panelRoot.SetActive(false);
         SceneManager.LoadScene("StartScene");
     }
 
     private void OnDestroy()
     {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
         if (instance == this)
             instance = null;
     }
