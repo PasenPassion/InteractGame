@@ -1,0 +1,118 @@
+    using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+
+public class UI_panel : MonoBehaviour
+{
+    [Header("设置")]
+    public KeyCode toggleKey = KeyCode.Escape;
+
+    private static UI_panel instance;
+    public static UI_panel Instance => instance;
+
+    private GameObject panelRoot;
+    private Button returnButton;
+    private Button keepOnButton;
+
+    private Dictionary<DragDrop2D, bool> savedDragStates = new Dictionary<DragDrop2D, bool>();
+
+    private void Awake()
+    {
+        if (instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        Canvas canvas = gameObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 999;
+        gameObject.AddComponent<CanvasScaler>();
+        gameObject.AddComponent<GraphicRaycaster>();
+
+        GameObject prefab = Resources.Load<GameObject>("Prefabs/UIpanel");
+        if (prefab == null)
+        {
+            Debug.LogError("找不到 UIpanel prefab，请确认路径 Resources/Prefabs/UIpanel");
+            return;
+        }
+
+        GameObject go = Instantiate(prefab, transform);
+        go.name = "UIpanel_Instance";
+        panelRoot = go;
+
+        returnButton = panelRoot.transform.Find("ReturnButton")?.GetComponent<Button>();
+        keepOnButton = panelRoot.transform.Find("KeepOnButton")?.GetComponent<Button>();
+
+        if (returnButton != null)
+            returnButton.onClick.AddListener(ReturnToStart);
+        if (keepOnButton != null)
+            keepOnButton.onClick.AddListener(HideUI);
+
+        panelRoot.SetActive(false);
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(toggleKey))
+            ToggleUI();
+    }
+
+    public void ToggleUI()
+    {
+        if (panelRoot == null) return;
+
+        bool isOpen = !panelRoot.activeSelf;
+        panelRoot.SetActive(isOpen);
+        Time.timeScale = isOpen ? 0f : 1f;
+
+        DragDrop2D[] draggables = FindObjectsByType<DragDrop2D>(FindObjectsSortMode.None);
+
+        if (isOpen)
+        {
+            savedDragStates.Clear();
+            foreach (var d in draggables)
+            {
+                savedDragStates[d] = d.IsDraggable;
+                d.SetDraggable(false);
+            }
+        }
+        else
+        {
+            foreach (var d in draggables)
+            {
+                if (savedDragStates.TryGetValue(d, out bool wasDraggable))
+                    d.SetDraggable(wasDraggable);
+            }
+            savedDragStates.Clear();
+        }
+    }
+
+    public void ShowUI()
+    {
+        if (panelRoot == null || panelRoot.activeSelf) return;
+        ToggleUI();
+    }
+
+    public void HideUI()
+    {
+        if (panelRoot == null || !panelRoot.activeSelf) return;
+        ToggleUI();
+    }
+
+    public void ReturnToStart()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("StartScene");
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this)
+            instance = null;
+    }
+}
