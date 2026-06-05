@@ -52,7 +52,7 @@ public class StartSceneController : MonoBehaviour
         {
             Debug.LogError("introVideoPlayer 未绑定！请将 IntroVideo 的 VideoPlayer 拖入 Inspector。");
         }
-
+        
         // 背景音乐循环播放
         if (bgmAudioSource != null)
         {

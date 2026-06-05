@@ -159,6 +159,8 @@ public class DragDrop2D : MonoBehaviour
         transform.position = startPosition;
     }
 
+    public bool IsDraggable => isDraggable;
+
     public void SetDraggable(bool draggable)
     {
         isDraggable = draggable;
