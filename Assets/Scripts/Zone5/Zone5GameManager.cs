@@ -32,6 +32,12 @@ public class Zone5GameManager : GameFlowManager2D
     public float shakeDuration = 0.6f;
     public float shakeInterval = 0.8f;
 
+    [Header("===== 第五关: 机器发光效果 =====")]
+    public Color glowColor = new Color(1f, 0.8f, 0.2f, 1f);
+    [Range(0f, 2f)]
+    public float glowIntensity = 0.6f;
+    public float glowPulseSpeed = 8f;
+
     private bool stepLeftDone = false;
     private bool stepRightDone = false;
 
@@ -151,7 +157,7 @@ public class Zone5GameManager : GameFlowManager2D
 
         yield return StartCoroutine(ShowMultilineSubtitle(false,
             "我们得到了一堆干净许多的糙米，不过它们看起来还有点黄",
-            "快把这些糙米送进右边的机器里，开启最终的美颜抛光工序"
+            "快把这些糙米送进右边的机器里，开启最终的加工工序"
         ));
 
 
@@ -252,6 +258,20 @@ public class Zone5GameManager : GameFlowManager2D
 
     private IEnumerator ShakeMachine(GameObject machine, Vector3 originalPos, float duration)
     {
+        MachineGlowEffect glowEffect = machine.GetComponent<MachineGlowEffect>();
+        if (glowEffect == null)
+        {
+            glowEffect = machine.AddComponent<MachineGlowEffect>();
+            glowEffect.glowColor = this.glowColor;
+            glowEffect.glowIntensity = this.glowIntensity;
+            glowEffect.glowPulseSpeed = this.glowPulseSpeed;
+        }
+
+        SpriteRenderer sr = machine.GetComponent<SpriteRenderer>();
+        Color originalColor = sr != null ? sr.color : Color.white;
+
+        glowEffect.PlayGlow();
+
         float elapsed = 0f;
         while (elapsed < duration)
         {
@@ -260,9 +280,17 @@ public class Zone5GameManager : GameFlowManager2D
             float offsetX = Mathf.Sin(elapsed * 60f) * 0.08f * decay;
             float offsetY = Mathf.Sin(elapsed * 40f) * 0.04f * decay;
             machine.transform.position = originalPos + new Vector3(offsetX, offsetY, 0);
+
+            float pulse = (Mathf.Sin(elapsed * glowPulseSpeed) + 1f) * 0.5f;
+            float intensity = pulse * glowIntensity * decay;
+            glowEffect.SetGlow(intensity);
+
             yield return null;
         }
+
         machine.transform.position = originalPos;
+        glowEffect.ResetGlow();
+        glowEffect.StopGlow();
     }
 
 

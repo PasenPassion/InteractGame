@@ -123,7 +123,7 @@ public class UI_panel : MonoBehaviour
     }
 
     public void ReturnToStart()
-    {
+    {   
         AudioManager.Instance?.PlaySFX("pop_up");
         panelRoot.SetActive(false);
         SceneManager.LoadScene("StartScene");
