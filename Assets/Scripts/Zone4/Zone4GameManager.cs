@@ -50,7 +50,7 @@ public class Zone4GameManager : GameFlowManager2D
         if (subtitleText != null)
             subtitleText.gameObject.SetActive(false);
 
-        ShowSubtitle("金黄饱满的稻穗已经就位，迫不及待要颗粒归仓了！");
+        StartCoroutine(ShowMultilineSubtitleWithVoice(4, 0, false, "金黄饱满的稻穗已经就位，迫不及待要颗粒归仓了！"));
 
         StartCoroutine(FadeInObject(farmer, fadeDuration));
         StartCoroutine(FadeInObject(sickle, fadeDuration));
@@ -60,9 +60,13 @@ public class Zone4GameManager : GameFlowManager2D
 
     private IEnumerator FirstSubtitleSequence()
     {
-        yield return new WaitForSeconds(subtitleLineDelay);
+        // 先计算字幕总时长（需要提前知道）
+        float subtitleTotalDuration = GetSubtitleTotalDuration(4, 0, 1);
+        // 播放48小时特效，但确保它的总时间 <= 字幕总时长
+        float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
+        yield return new WaitForSeconds(effectDuration);
 
-        ShowSubtitle("田埂上的朋友需要你的帮助。把这把锋利的镰刀递给他吧！");
+        StartCoroutine(ShowMultilineSubtitleWithVoice(4, 1, true, "田埂上的朋友需要你的帮助。把这把锋利的镰刀递给他吧！"));
         SetDraggable(sickle, true);
     }
 
@@ -126,7 +130,7 @@ public class Zone4GameManager : GameFlowManager2D
         }
 
         BG.enabled = true;
-        ShowSubtitle("装备就绪！现在，请带领他走进这片金色稻浪，开启收获吧！");
+        StartCoroutine(ShowMultilineSubtitleWithVoice(4, 2, true, "装备就绪！现在，请带领他走进这片金色稻浪，开启收获吧！"));
 
         stepSickleToFarmerDone = true;
         yield return null;

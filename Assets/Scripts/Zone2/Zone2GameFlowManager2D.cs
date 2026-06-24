@@ -66,11 +66,11 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
 
     IEnumerator Level2InitialSequence()
     {
-        yield return StartCoroutine(ShowSubtitleAndWait("面前这块空置的水田像一面镜子，正等着你为它播种", subtitleLineDelay));
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 0, true, "面前这块空置的水田像一面镜子，正等着你为它插秧"));
 
         yield return StartCoroutine(FadeInBothSeedlings());
 
-        yield return StartCoroutine(ShowSubtitleAndWait("请选择一株秧苗插下去吧，见证生命如何铺满大地", subtitleLineDelay));
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 1, true, "请选择一株秧苗插下去吧，见证生命如何铺满大地"));
 
         SetDraggable(riceSeedling1, true);
         SetDraggable(riceSeedling2, true);
@@ -170,7 +170,7 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
         if (leftFieldOverlay != null) leftFieldOverlay.SetActive(true);
 
         // 显示字幕（此时另一株秧苗不可拖拽）
-        yield return StartCoroutine(ShowMultilineSubtitle(false,
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 2, false,
             "左半边的稻田瞬间被绿色覆盖",
             "再接再厉，让剩下的半块水田也充满生机！"));
 
@@ -200,10 +200,10 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
         if (fullFieldOverlay != null) fullFieldOverlay.SetActive(true);
 
         // 显示字幕（此时另一株秧苗不可拖拽）
-        yield return StartCoroutine(ShowSubtitleAndWait("整个田野都披上了翠绿的新装，稻浪轻摇，满眼都是希望", subtitleLineDelay));
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 4, true, "整个田野都披上了翠绿的新装，稻浪轻摇，满眼都是希望"));
         // 注意：这里是最后一株，不需要恢复交互，直接播放视频
         StartCoroutine(PlayTransitionVideo());
-        StartCoroutine(ShowSubtitleAndWait("然而……阳光和雨露滋养着稻苗，也唤醒了不速之客", subtitleLineDelay));
+        StartCoroutine(ShowMultilineSubtitleWithVoice(2, 5, false, "然而……阳光和雨露滋养着稻苗，也唤醒了不速之客"));
 
         rightFieldPlanted = true;
     }

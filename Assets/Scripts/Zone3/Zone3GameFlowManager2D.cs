@@ -70,7 +70,7 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
         yield return StartCoroutine(FadeInAllDucks());
 
         // 使用多行字幕，最后一行显示完后消失
-        yield return StartCoroutine(ShowMultilineSubtitle(false,
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(3, 0, false,
             "三只不同的小鸭子正在田埂上待命",
             "但是，只有一只是真正的“农田卫士”",
             "睁大眼睛，找出那个能干的小家伙，把它拖进稻田吧！"
@@ -184,8 +184,16 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
             yield return StartCoroutine(FadeInObject(feedback, feedbackFadeInDuration));
         }
 
+        // 获取对应索引的语音
+        int index = duckType == "白鸭" ? 3 : 4;
+        AudioClip clip = GetVoiceClip(3, index);
+
+        if (clip != null)
+        {
+            audioManager.PlaySFX(clip);
+        }
         // 等待反馈显示时间
-        yield return new WaitForSeconds(feedbackDuration);
+        yield return new WaitForSeconds(clip.length);
 
         // 鸭子和反馈图片一起渐隐（使用基类渐隐方法）
         StartCoroutine(FadeOutObject(duck, feedbackFadeDuration));
@@ -231,8 +239,8 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
         StartCoroutine(PlayTransitionVideo());
 
         // 边播视频边显示字幕
-        yield return StartCoroutine(ShowSubtitleAndWait("没错，就是它！麻鸭不但消除了杂草害虫，鸭粪还能滋养土地", subtitleLineDelay));
-
-        yield return StartCoroutine(ShowSubtitleAndWait("在麻鸭的巡守下，稻田安稳地走过了抽穗扬花，终于满目金黄", subtitleLineDelay));
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(3, 5, false, 
+            "没错，就是它！麻鸭不但消除了杂草害虫，鸭粪还能滋养土地",
+            "在麻鸭的巡守下，稻田安稳地走过了抽穗扬花，终于满目金黄"));
     }
 }

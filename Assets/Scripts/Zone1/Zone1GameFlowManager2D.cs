@@ -17,6 +17,8 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
     public GameObject text48hWater;
     public GameObject potOverlay;
     public GameObject factoryOverlay;
+    public GameObject factorytemperatureDisplay;
+    public GameObject factoryhumidityDisplay;
     public GameObject text48hFactory;
     public GameObject greenhouseOverlay;
 
@@ -39,10 +41,9 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
     // SpriteRenderer 缓存
     private SpriteRenderer text48hWaterSR;
     private SpriteRenderer text48hFactorySR;
+    private SpriteRenderer factorytemperatureDisplaySR;
+    private SpriteRenderer factoryhumiditySR;
 
-    // 原始颜色缓存
-    private Color originalWaterColor;
-    private Color originalFactoryColor;
 
     protected override void Start()
     {
@@ -56,13 +57,21 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
         if (text48hWater != null)
         {
             text48hWaterSR = text48hWater.GetComponent<SpriteRenderer>();
-            if (text48hWaterSR != null) originalWaterColor = text48hWaterSR.color;
         }
 
         if (text48hFactory != null)
         {
             text48hFactorySR = text48hFactory.GetComponent<SpriteRenderer>();
-            if (text48hFactorySR != null) originalFactoryColor = text48hFactorySR.color;
+        }
+
+        if (factorytemperatureDisplay != null)
+        {
+            factorytemperatureDisplaySR = factorytemperatureDisplay.GetComponent<SpriteRenderer>();
+        }
+
+        if (factoryhumidityDisplay != null)
+        {
+            factoryhumiditySR = factoryhumidityDisplay.GetComponent<SpriteRenderer>();
         }
 
         // 初始状态：只激活种子和原始水盆/土盆
@@ -81,7 +90,8 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
 
         // 初始隐藏字幕
         if (subtitleText != null) subtitleText.gameObject.SetActive(false);
-        ShowSubtitle("请把水稻种子拖到水盆里！");
+
+        StartCoroutine(ShowMultilineSubtitleWithVoice(1, 0, true, "请把水稻种子拖到水盆里！"));
 
         // 确保48小时图片初始透明且隐藏
         if (text48hWaterSR != null)
@@ -100,6 +110,22 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
             if (text48hFactory != null) text48hFactory.SetActive(false);
         }
 
+        if (factorytemperatureDisplaySR != null)
+        {
+            Color c = factorytemperatureDisplaySR.color;
+            c.a = 0f;
+            factorytemperatureDisplaySR.color = c;
+            if (factorytemperatureDisplay != null) factorytemperatureDisplay.SetActive(false);
+        }
+
+        if (factoryhumiditySR != null)
+        {
+            Color c = factoryhumiditySR.color;
+            c.a = 0f;
+            factoryhumiditySR.color = c;
+            if (factoryhumidityDisplay != null) factoryhumidityDisplay.SetActive(false);
+        }
+
         // 初始化过渡视频（调用基类方法）
         SetupTransitionVideo();
     }
@@ -110,6 +136,8 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
         if (text48hWater != null) text48hWater.SetActive(false);
         if (potOverlay != null) potOverlay.SetActive(false);
         if (factoryOverlay != null) factoryOverlay.SetActive(false);
+        if (factorytemperatureDisplay != null) factorytemperatureDisplay.SetActive(false);
+        if (factoryhumidityDisplay != null) factoryhumidityDisplay.SetActive(false);
         if (text48hFactory != null) text48hFactory.SetActive(false);
         if (greenhouseOverlay != null) greenhouseOverlay.SetActive(false);
     }
@@ -172,26 +200,30 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
     {
         stepWaterDone = false;
 
-        // 显示字幕
-        StartCoroutine(ShowMultilineSubtitle(true,
-            "在播种之前需要对种子进行浸种",
-            "浸种的目的是促进种子较早发芽，还可以杀死一些虫卵和病毒"
-        ));
 
         // 隐藏原始种子和原始水盆，显示带种子的水盆叠图
         if (seedObj != null) seedObj.SetActive(false);
         if (basin != null) basin.SetActive(false);
         if (basinOverlay != null) basinOverlay.SetActive(true);
 
-        // 48小时效果
-        yield return StartCoroutine(Play48HourEffect(text48hWaterSR, text48hWater, subtitleLineDelay * 2, subtitleLineDelay));
+        // 启动字幕（不等待）
+        StartCoroutine(ShowMultilineSubtitleWithVoice(1, 1, false,
+            "在播种之前需要对种子进行浸种",
+            "浸种的目的是促进种子较早发芽，还可以杀死一些虫卵和病毒"
+        ));
+
+        // 先计算字幕总时长（需要提前知道）
+        float subtitleTotalDuration = GetSubtitleTotalDuration(1, 1, 2); // 2行字幕
+        // 播放48小时特效，但确保它的总时间 <= 字幕总时长
+        float effectDuration = Mathf.Max(subtitleLineDelay * 2, subtitleTotalDuration + subtitleNextLineDelay);
+        yield return StartCoroutine(Play48HourEffect(text48hWaterSR, text48hWater, effectDuration, effectDuration * 0.5f));
 
         // 隐藏水盆叠图，恢复原始水盆
         if (basinOverlay != null) basinOverlay.SetActive(false);
         if (basin != null) basin.SetActive(true);
 
         // 显示新字幕
-        ShowSubtitle("种子喝饱水啦！现在把泡好的种子拖到土盆里吧！");
+        StartCoroutine(ShowMultilineSubtitleWithVoice(1, 3, true, "种子喝饱水啦！现在把泡好的种子拖到土盆里吧！"));
 
         // 显示浸水种子（可拖拽）
         if (soakedSeed != null)
@@ -204,6 +236,13 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
         stepWaterDone = true;
     }
 
+    // 辅助方法：带回调的协程执行
+    private IEnumerator RunWithCallback(IEnumerator coroutine, System.Action onComplete)
+    {
+        yield return StartCoroutine(coroutine);
+        onComplete?.Invoke();
+    }
+
     private IEnumerator SoilPotSequence(GameObject soakedSeedObj)
     {
         stepSoilPotDone = false;
@@ -214,14 +253,14 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
         if (potOverlay != null) potOverlay.SetActive(true);
 
         // 分三行显示字幕
-        yield return StartCoroutine(ShowMultilineSubtitle(false,
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(1, 4, false,
              "这个土盆里面装的可不是一般的土",
-             "而是蚯蚓肥、木耳菌和黑土混合而成的育苗基质",
+             "而是蚯蚓肥、发酵稻壳和黑土混合而成的育苗基质",
              "它可以为幼苗提供适宜的生长环境、营养和水分"
          ));
-
+        yield return new WaitForSeconds(subtitleNextLineDelay);
         // 显示新字幕
-        ShowSubtitle("快把埋好种子的盘子拖进育苗工厂吧！");
+        StartCoroutine(ShowMultilineSubtitleWithVoice(1, 7, true, "快把埋好种子的盘子拖进育苗工厂吧！"));
 
         // 隐藏土盆叠图，恢复原始土盆
         if (potOverlay != null) potOverlay.SetActive(false);
@@ -242,20 +281,27 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
         stepFactoryDone = false;
 
         // 显示字幕
-        StartCoroutine(ShowMultilineSubtitle(true,
+        StartCoroutine(ShowMultilineSubtitleWithVoice(1, 8, false,
              "恒温恒湿的育苗工厂，为秧苗提供了最理想的发芽条件",
-             "每一株秧苗都长得结实又健康"
+             "每一株秧苗都长得壮实又健康"
          ));
         // 隐藏发芽土盆，显示关门的工厂叠图
         if (sproutPotObj != null) sproutPotObj.SetActive(false);
         if (pot != null) pot.SetActive(true);
         if (factoryOverlay != null) factoryOverlay.SetActive(true);
 
-        // 48小时效果
-        yield return StartCoroutine(Play48HourEffect(text48hFactorySR, text48hFactory, subtitleLineDelay * 2, subtitleLineDelay));
+        // 先计算字幕总时长（需要提前知道）
+        float subtitleTotalDuration = GetSubtitleTotalDuration(1, 8, 2); // 2行字幕
+        // 播放48小时特效，但确保它的总时间 <= 字幕总时长
+        float effectDuration = Mathf.Max(subtitleLineDelay * 2, subtitleTotalDuration + subtitleNextLineDelay);
+        // 48小时效果和温湿度显示
+
+        StartCoroutine(Play48HourEffect(factorytemperatureDisplaySR, factorytemperatureDisplay, effectDuration, effectDuration * 0.5f));
+        StartCoroutine(Play48HourEffect(factoryhumiditySR, factoryhumidityDisplay, effectDuration, effectDuration * 0.5f));
+        yield return StartCoroutine(Play48HourEffect(text48hFactorySR, text48hFactory, effectDuration, effectDuration * 0.5f));
 
         // 显示新字幕
-        ShowSubtitle("种子发芽了！现在把秧苗拖进大棚里吧！");
+        StartCoroutine(ShowMultilineSubtitleWithVoice(1, 10, true, "种子发芽了！现在把秧苗拖进大棚里吧！"));
 
         // 隐藏工厂叠图
         if (factoryOverlay != null) factoryOverlay.SetActive(false);
@@ -278,9 +324,8 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
 
         if (greenhouseOverlay != null) greenhouseOverlay.SetActive(true);
 
-        ShowSubtitle("育秧大棚能提高育秧的成秧率，减轻水稻秧苗生产自然风险");
-
-        yield return new WaitForSeconds(waitTime);
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(1, 11, true, "育秧大棚能提高育秧的成秧率，减轻水稻秧苗生产自然风险"));
+        yield return new WaitForSeconds(subtitleNextLineDelay);
 
         ShowSubtitle("第一关结束");
 
