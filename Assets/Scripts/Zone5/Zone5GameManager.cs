@@ -255,6 +255,39 @@ public class Zone5GameManager : GameFlowManager2D
         stepRightDone = true;
     }
 
+    override protected IEnumerator PlayTransitionVideo()
+    {
+        AudioManager.Instance.StopBGMAndDestroy();
+        HideSubtitle();
+        OnBeforePlayVideo(); // 调用子类重写的关卡逻辑
+
+        if (!isVideoPrepared && transitionVideoPlayer != null)
+            yield return new WaitForSeconds(0.5f);
+
+        if (transitionVideoPlayer != null && transitionRawImage != null)
+        {
+            transitionRawImage.gameObject.SetActive(true);
+
+            yield return new WaitForSeconds(0.2f);
+
+            if (transitionRawImage != null)
+                transitionRawImage.material = defaultRawImageMaterial;
+            transitionVideoPlayer.Play();
+
+            float videoDuration = (float)transitionVideoPlayer.length;
+            yield return new WaitForSeconds(videoDuration + 0.5f);
+
+            if (!string.IsNullOrEmpty(nextSceneName))
+                SceneManager.LoadScene(nextSceneName);
+        }
+        else if (!string.IsNullOrEmpty(nextSceneName))
+        {
+            yield return new WaitForSeconds(1f);
+            SceneManager.LoadScene(nextSceneName);
+        }
+        yield return null;
+    }
+
     private IEnumerator RightMachineShakeRoutine()
     {
         for (int i = 0; i < 4; i++)

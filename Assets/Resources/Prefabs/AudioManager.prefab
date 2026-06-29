@@ -82,8 +82,8 @@ MonoBehaviour:
   - {fileID: 8300000, guid: cc0ed868ca171cd4c84c19b035479db7, type: 3}
   - {fileID: 8300000, guid: 82da4df0d88ae374eb8e72dc0220777b, type: 3}
   level4Voices:
-  - {fileID: 8300000, guid: 87f644df6e40cdf4c93067c0a5077bd3, type: 3}
-  - {fileID: 8300000, guid: 4c566a507fa22c744ad7d54e4e49c636, type: 3}
+  - {fileID: 8300000, guid: 9245a9b7f25cb5840995ada29ac2f69a, type: 3}
+  - {fileID: 8300000, guid: 02a326e852247f646bbce74c50ee1393, type: 3}
   - {fileID: 8300000, guid: 3aa4eb93bceaabd4784286c4be6bb86b, type: 3}
   level5Voices:
   - {fileID: 8300000, guid: ab5ba6a9e829da94fa933f26e5d5028e, type: 3}
