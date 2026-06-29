@@ -5,39 +5,39 @@ using TMPro;
 
 public class Zone3GameFlowManager2D : GameFlowManager2D
 {
-    [Header("===== µÚÈı¹Ø£º¿ÉÍÏ×§ÎïÌå£¨Ñ¼×Ó£©=====")]
-    public GameObject whiteDuck;      // °×Ñ¼£¨´íÎóÑ¡Ïî£©
-    public GameObject yellowDuck;     // »ÆÑ¼£¨´íÎóÑ¡Ïî£©
-    public GameObject spottedDuck;    // ÂéÑ¼£¨ÕıÈ·Ñ¡Ïî£©
+    [Header("===== ç¬¬ä¸‰å…³ï¼šé¸­å­æ‹–æ‹½è®¾ç½®ï¼ˆé¸­å­ä»¬ï¼‰=====")]
+    public GameObject whiteDuck;      // ç™½é¸­ï¼ˆé”™è¯¯é€‰é¡¹ï¼‰
+    public GameObject yellowDuck;     // é»„é¸­ï¼ˆé”™è¯¯é€‰é¡¹ï¼‰
+    public GameObject spottedDuck;    // éº»é¸­ï¼ˆæ­£ç¡®é€‰é¡¹ï¼‰
 
-    [Header("===== µÚÈı¹Ø£º´¥·¢Çø =====")]
-    public DropZone2D riceFieldZone;   // µ¾Ìï´¥·¢Çø
+    [Header("===== ç¬¬ä¸‰å…³ï¼šç¨»ç”°è§¦å‘åŒºåŸŸ =====")]
+    public DropZone2D riceFieldZone;   // ç¨»ç”°è§¦å‘å™¨
 
-    [Header("===== µÚÈı¹Ø£º´íÎó·´À¡Í¼Æ¬ =====")]
-    public GameObject whiteDuckFeedback;   // °×Ñ¼´íÎó·´À¡Í¼Æ¬
-    public GameObject yellowDuckFeedback;  // »ÆÑ¼´íÎó·´À¡Í¼Æ¬
+    [Header("===== ç¬¬ä¸‰å…³ï¼šåé¦ˆå›¾ç‰‡ =====")]
+    public GameObject whiteDuckFeedback;   // ç™½é¸­é”™è¯¯åé¦ˆå›¾ç‰‡
+    public GameObject yellowDuckFeedback;  // é»„é¸­é”™è¯¯åé¦ˆå›¾ç‰‡
 
-    [Header("===== µÚÈı¹Ø£ºÊ±¼äÉèÖÃ =====")]
-    public float feedbackDuration = 2f;     // ´íÎó·´À¡ÏÔÊ¾Ê±¼ä
-    public float fadeInDuration = 1.5f;     // Ñ¼×Ó½¥ÏÔÊ±¼ä
-    public float feedbackFadeDuration = 0.5f; // ·´À¡Í¼Æ¬½¥ÒşÊ±¼ä
-    public float feedbackFadeInDuration = 0.5f; // ·´À¡Í¼Æ¬½¥ÏÔÊ±¼ä
+    [Header("===== ç¬¬ä¸‰å…³ï¼šæ—¶é—´è®¾ç½® =====")]
+    public float feedbackDuration = 2f;     // åé¦ˆå›¾æ˜¾ç¤ºæ—¶é—´
+    public float fadeInDuration = 1.5f;     // é¸­å­æ¸æ˜¾æ—¶é—´
+    public float feedbackFadeDuration = 0.5f; // åé¦ˆå›¾ç‰‡æ¸éšæ—¶é—´
+    public float feedbackFadeInDuration = 0.5f; // åé¦ˆå›¾ç‰‡æ¸æ˜¾æ—¶é—´
 
-    // ÄÚ²¿×´Ì¬
-    private bool levelCompleted = false;     // ¹Ø¿¨ÊÇ·ñÒÑÍê³É
-    private bool initialSubtitleDone = false; // ³õÊ¼×ÖÄ»ÊÇ·ñÍê³É
-    private bool isFeedbackActive = false;   // ÊÇ·ñÕıÔÚ²¥·Å·´À¡£¨·ÀÖ¹¶à¸ö·´À¡Í¬Ê±´¥·¢£©
+    // å†…éƒ¨çŠ¶æ€
+    private bool levelCompleted = false;     // å…³å¡æ˜¯å¦å·²å®Œæˆ
+    private bool initialSubtitleDone = false; // åˆå§‹å­—å¹•æ˜¯å¦æ’­å®Œ
+    private bool isFeedbackActive = false;   // æ˜¯å¦æ­£åœ¨æ’­æ”¾åé¦ˆï¼ˆé˜²æ­¢å¤šåªåŒæ—¶æ‹–å…¥ï¼‰
 
     protected override void Start()
     {
-        // µ÷ÓÃ»ùÀà³õÊ¼»¯ÊÓÆµ
+        // è°ƒç”¨çˆ¶ç±»å¼€å§‹ï¼ˆæ’­æ”¾è§†é¢‘ï¼‰
         base.Start();
 
-        // ³õÊ¼Òş²Ø´íÎó·´À¡Í¼Æ¬
+        // åˆå§‹åŒ–éšè—é”™è¯¯åé¦ˆå›¾ç‰‡
         if (whiteDuckFeedback != null) whiteDuckFeedback.SetActive(false);
         if (yellowDuckFeedback != null) yellowDuckFeedback.SetActive(false);
 
-        // ËùÓĞÑ¼×Ó³õÊ¼Òş²Ø£¬µÈ½¥ÏÔ
+        // å°†é¸­å­åˆå§‹éšè—ï¼ˆæ¸æ˜¾è¿›å…¥ï¼‰
         if (whiteDuck != null)
         {
             whiteDuck.SetActive(false);
@@ -54,29 +54,29 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
             SetDraggable(spottedDuck, false);
         }
 
-        // ³õÊ¼Òş²Ø×ÖÄ»
+        // åˆå§‹åŒ–éšè—å­—å¹•
         if (subtitleText != null) subtitleText.gameObject.SetActive(false);
 
-        // ¿ªÊ¼µÚÈı¹ØµÄ³õÊ¼×ÖÄ»Á÷³Ì
+        // åˆå§‹åŒ–ç¬¬ä¸‰å…³çš„åˆå§‹å­—å¹•åºåˆ—
         StartCoroutine(Level3InitialSequence());
     }
 
     /// <summary>
-    /// µÚÈı¹Ø³õÊ¼×ÖÄ»Á÷³Ì£¨Ñ¼×Ó½¥ÏÔ -> ×ÖÄ»£©
+    /// ç¬¬ä¸‰å…³åˆå§‹å­—å¹•æµç¨‹ï¼ˆé¸­å­æ¸æ˜¾ -> å­—å¹•æ’­ï¼‰
     /// </summary>
     IEnumerator Level3InitialSequence()
     {
-        // ÈıÖ»Ñ¼×ÓÍ¬Ê±½¥ÏÔ
+        // ä¸‰åªé¸­å­åŒæ—¶æ¸æ˜¾
         yield return StartCoroutine(FadeInAllDucks());
 
-        // Ê¹ÓÃ¶àĞĞ×ÖÄ»£¬×îºóÒ»ĞĞÏÔÊ¾ÍêºóÏûÊ§
+        // ä½¿ç”¨å¤šè¡Œå­—å¹•ï¼ˆç¬¬ä¸€æ®µæ˜¾ç¤ºå®Œåæ¶ˆå¤±ï¼‰
         yield return StartCoroutine(ShowMultilineSubtitleWithVoice(3, 0, false,
-            "ÈıÖ»²»Í¬µÄĞ¡Ñ¼×ÓÕıÔÚÌï¹¡ÉÏ´ıÃü",
-            "µ«ÊÇ£¬Ö»ÓĞÒ»Ö»ÊÇÕæÕıµÄ¡°Å©ÌïÎÀÊ¿¡±",
-            "Õö´óÑÛ¾¦£¬ÕÒ³öÄÇ¸öÄÜ¸ÉµÄĞ¡¼Ò»ï£¬°ÑËüÍÏ½øµ¾Ìï°É£¡"
+            "ä¸‰åªä¸åŒçš„å°é¸­å­æ­£åœ¨ç”°åŸ‚ä¸Šå¾…å‘½",
+            "ä½†æ˜¯ï¼Œåªæœ‰ä¸€åªæ˜¯çœŸæ­£çš„â€œå†œç”°å«å£«â€",
+            "çå¤§çœ¼ç›ï¼Œæ‰¾å‡ºé‚£ä¸ªèƒ½å¹²çš„å°å®¶ä¼™ï¼ŒæŠŠå®ƒæ‹–è¿›ç¨»ç”°å§ï¼"
         ));
 
-        // ×ÖÄ»²¥·ÅÍê±Ï£¬ÈÃËùÓĞÑ¼×Ó¿ÉÍÏ×§
+        // å­—å¹•æ’­å®Œåï¼Œå…è®¸é¸­å­ä»¬å¯ä»¥æ‹–æ‹½
         SetDraggable(whiteDuck, true);
         SetDraggable(yellowDuck, true);
         SetDraggable(spottedDuck, true);
@@ -85,7 +85,7 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
     }
 
     /// <summary>
-    /// ÈıÖ»Ñ¼×ÓÍ¬Ê±½¥ÏÔ£¨Ê¹ÓÃ»ùÀà FadeInObject£©
+    /// ä¸‰åªé¸­å­åŒæ—¶æ¸æ˜¾ï¼ˆä½¿ç”¨çˆ¶ç±» FadeInObjectï¼‰
     /// </summary>
     IEnumerator FadeInAllDucks()
     {
@@ -115,7 +115,7 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
     }
 
     /// <summary>
-    /// ½ûÓÃËùÓĞÑ¼×ÓµÄÍÏ×§½»»¥
+    /// ç¦ç”¨æ‰€æœ‰é¸­å­çš„æ‹–æ‹½
     /// </summary>
     private void DisableAllDucksDrag()
     {
@@ -125,11 +125,11 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
     }
 
     /// <summary>
-    /// ÆôÓÃËùÓĞÎ´±»Ê¹ÓÃµÄÑ¼×ÓµÄÍÏ×§½»»¥
+    /// å¯ç”¨æ‰€æœ‰æœªä½¿ç”¨çš„é¸­å­çš„æ‹–æ‹½
     /// </summary>
     private void EnableRemainingDucksDrag()
     {
-        // Ö»ÆôÓÃÈÔÈ»¼¤»îµÄÑ¼×Ó£¨Î´±»ÏûÊ§µÄ£©
+        // åªå¯ç”¨ä»ç„¶æ˜¾ç¤ºçš„é¸­å­ï¼ˆæœªè¢«éšè—çš„ï¼‰
         if (whiteDuck != null && whiteDuck.activeSelf) SetDraggable(whiteDuck, true);
         if (yellowDuck != null && yellowDuck.activeSelf) SetDraggable(yellowDuck, true);
         if (spottedDuck != null && spottedDuck.activeSelf) SetDraggable(spottedDuck, true);
@@ -137,23 +137,23 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
 
     public override void HandleDrop(GameObject droppedObj, DropZone2D.ZoneType zoneType)
     {
-        // Ö»´¦Àíµ¾Ìï´¥·¢Çø
+        // åªå“åº”ç¨»ç”°è§¦å‘å™¨
         if (zoneType != DropZone2D.ZoneType.RiceFieldDuck) return;
         if (levelCompleted) return;
         if (!initialSubtitleDone) return;
-        if (isFeedbackActive) return; // ·´À¡ÆÚ¼ä²»´¦ÀíĞÂµÄÍÏ×§
+        if (isFeedbackActive) return; // åé¦ˆæœŸé—´ä¸å…è®¸æ–°çš„æ‹–æ‹½
 
-        // °×Ñ¼£¨´íÎóÑ¡Ïî£©
+        // ç™½é¸­ï¼ˆé”™è¯¯é€‰é¡¹ï¼‰
         if (droppedObj == whiteDuck)
         {
-            StartCoroutine(WrongDuckSequence(droppedObj, whiteDuckFeedback, "°×Ñ¼"));
+            StartCoroutine(WrongDuckSequence(droppedObj, whiteDuckFeedback, "ç™½é¸­"));
         }
-        // »ÆÑ¼£¨´íÎóÑ¡Ïî£©
+        // é»„é¸­ï¼ˆé”™è¯¯é€‰é¡¹ï¼‰
         else if (droppedObj == yellowDuck)
         {
-            StartCoroutine(WrongDuckSequence(droppedObj, yellowDuckFeedback, "»ÆÑ¼"));
+            StartCoroutine(WrongDuckSequence(droppedObj, yellowDuckFeedback, "é»„é¸­"));
         }
-        // ÂéÑ¼£¨ÕıÈ·Ñ¡Ïî£©
+        // éº»é¸­ï¼ˆæ­£ç¡®é€‰é¡¹ï¼‰
         else if (droppedObj == spottedDuck)
         {
             StartCoroutine(CorrectDuckSequence(droppedObj));
@@ -165,65 +165,65 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
     }
 
     /// <summary>
-    /// ´íÎóÑ¼×ÓĞòÁĞ£¨ÏÔÊ¾·´À¡Í¼Æ¬ + Ñ¼×ÓºÍÍ¼Æ¬Ò»Æğ½¥ÒşÏûÊ§£©
+    /// é”™è¯¯é¸­å­åé¦ˆï¼ˆæ˜¾ç¤ºé”™è¯¯å›¾ç‰‡ + é¸­å­å’Œå›¾ç‰‡ä¸€èµ·æ¸éšï¼‰
     /// </summary>
     IEnumerator WrongDuckSequence(GameObject duck, GameObject feedback, string duckType)
     {
         isFeedbackActive = true;
 
-        // ½ûÓÃËùÓĞÑ¼×ÓµÄÍÏ×§£¨·´À¡ÆÚ¼ä²»¿É½»»¥£©
+        // ç¦ç”¨æ‰€æœ‰é¸­å­çš„æ‹–æ‹½ï¼ˆåé¦ˆæœŸé—´ä¸å¯æ¥å—æ–°çš„ï¼‰
         DisableAllDucksDrag();
 
-        // ½ûÓÃ¸ÃÑ¼×ÓµÄÍÏ×§²¢Òş²Ø
+        // ç¦ç”¨è¯¥é¸­å­çš„æ‹–æ‹½åŠŸèƒ½
         SetDraggable(duck, false);
 
-        // ÏÔÊ¾¶ÔÓ¦µÄ´íÎó·´À¡Í¼Æ¬£¨Ê¹ÓÃ»ùÀà½¥ÏÔ·½·¨£©
+        // æ˜¾ç¤ºå¯¹åº”çš„é”™è¯¯åé¦ˆå›¾ç‰‡ï¼Œè®©ç”¨æˆ·é¡¿æ‚Ÿåé¦ˆ
         if (feedback != null)
         {
             feedback.SetActive(true);
             yield return StartCoroutine(FadeInObject(feedback, feedbackFadeInDuration));
         }
 
-        // »ñÈ¡¶ÔÓ¦Ë÷ÒıµÄÓïÒô
-        int index = duckType == "°×Ñ¼" ? 3 : 4;
+        // è·å–å¯¹åº”çš„è¯­éŸ³æç¤º
+        int index = duckType == "ç™½é¸­" ? 3 : 4;
         AudioClip clip = GetVoiceClip(3, index);
 
         if (clip != null)
         {
             audioManager.PlaySFX(clip);
         }
-        // µÈ´ı·´À¡ÏÔÊ¾Ê±¼ä
+        // ç­‰å¾…åé¦ˆæ˜¾ç¤ºæ—¶é—´
         yield return new WaitForSeconds(clip.length);
 
-        // Ñ¼×ÓºÍ·´À¡Í¼Æ¬Ò»Æğ½¥Òş£¨Ê¹ÓÃ»ùÀà½¥Òş·½·¨£©
+        // é¸­å­å’Œåé¦ˆå›¾ç‰‡ä¸€èµ·æ¸éšï¼Œè®©ç”¨æˆ·é¡¿æ‚Ÿåç»§ç»­
         StartCoroutine(FadeOutObject(duck, feedbackFadeDuration));
         if (feedback != null)
             yield return StartCoroutine(FadeOutObject(feedback, feedbackFadeDuration));
 
-        // ·´À¡½áÊø£¬»Ö¸´Ê£ÓàÑ¼×ÓµÄÍÏ×§½»»¥
+        // åé¦ˆç»“æŸåæ¢å¤å‰©ä½™é¸­å­çš„æ‹–æ‹½åŠŸèƒ½
         EnableRemainingDucksDrag();
         isFeedbackActive = false;
     }
 
     /// <summary>
-    /// ÕıÈ·Ñ¼×ÓĞòÁĞ
+    /// æ­£ç¡®é¸­å­åé¦ˆ
     /// </summary>
     IEnumerator CorrectDuckSequence(GameObject duck)
     {
         isFeedbackActive = true;
         levelCompleted = true;
 
-        // ½ûÓÃËùÓĞÑ¼×ÓµÄÍÏ×§
+        // ç¦ç”¨æ‰€æœ‰é¸­å­çš„æ‹–æ‹½
         DisableAllDucksDrag();
 
-        // Òş²ØÕıÈ·Ñ¼×Ó
+        // éšè—æ­£ç¡®é¸­å­
         if (spottedDuck != null)
         {
             SetDraggable(spottedDuck, false);
             spottedDuck.SetActive(false);
         }
 
-        // Í¬Ê±Òş²ØÆäËûÑ¼×Ó
+        // åŒæ—¶éšè—å…¶ä»–é¸­å­
         if (whiteDuck != null)
         {
             SetDraggable(whiteDuck, false);
@@ -235,12 +235,12 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
             yellowDuck.SetActive(false);
         }
 
-        // ¿ªÊ¼²¥·Å×ª³¡ÊÓÆµ
+        // å¼€å§‹æ’­æ”¾è½¬åœºè§†é¢‘
         StartCoroutine(PlayTransitionVideo());
 
-        // ±ß²¥ÊÓÆµ±ßÏÔÊ¾×ÖÄ»
+        // è¾¹æ’­æ”¾è§†é¢‘è¾¹æ˜¾ç¤ºå­—å¹•
         yield return StartCoroutine(ShowMultilineSubtitleWithVoice(3, 5, false, 
-            "Ã»´í£¬¾ÍÊÇËü£¡ÂéÑ¼²»µ«Ïû³ıÁËÔÓ²İº¦³æ£¬Ñ¼·à»¹ÄÜ×ÌÑøÍÁµØ",
-            "ÔÚÂéÑ¼µÄÑ²ÊØÏÂ£¬µ¾Ìï°²ÎÈµØ×ß¹ıÁË³éËëÑï»¨£¬ÖÕÓÚÂúÄ¿½ğ»Æ"));
+            "æ²¡é”™ï¼Œå°±æ˜¯å®ƒï¼éº»é¸­ä¸ä½†æ¶ˆé™¤äº†æ‚è‰å®³è™«ï¼Œé¸­ç²ªè¿˜èƒ½æ»‹å…»åœŸåœ°",
+            "åœ¨éº»é¸­çš„å·¡å®ˆä¸‹ï¼Œç¨»ç”°å®‰ç¨³åœ°èµ°è¿‡äº†æŠ½ç©—æ‰¬èŠ±ï¼Œç»ˆäºæ»¡ç›®é‡‘é»„"));
     }
 }

@@ -6792,6 +6792,7 @@ MonoBehaviour:
   transitionRawImage: {fileID: 66261397}
   nextSceneName: Zone2
   subtitleLineDelay: 4
+  subtitleNextLineDelay: 0.5
   threshold: 1
   seed: {fileID: 1234827326}
   soakedSeed: {fileID: 547724508}
@@ -17194,6 +17195,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: AudioManager
       objectReference: {fileID: 0}
+    - target: {fileID: 3980122592415454914, guid: 303a328c1c50cc945a44720ae4ffb0e5, type: 3}
+      propertyPath: level4Voices.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3980122592415454914, guid: 303a328c1c50cc945a44720ae4ffb0e5, type: 3}
+      propertyPath: level4Voices.Array.data[0]
+      value: 
+      objectReference: {fileID: 8300000, guid: 0af94dc7011557944bef42e7655a93b3, type: 3}
+    - target: {fileID: 3980122592415454914, guid: 303a328c1c50cc945a44720ae4ffb0e5, type: 3}
+      propertyPath: level4Voices.Array.data[1]
+      value: 
+      objectReference: {fileID: 8300000, guid: 3aa4eb93bceaabd4784286c4be6bb86b, type: 3}
     - target: {fileID: 4752892315018168510, guid: 303a328c1c50cc945a44720ae4ffb0e5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

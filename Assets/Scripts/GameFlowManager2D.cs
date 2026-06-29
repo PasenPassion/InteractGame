@@ -6,14 +6,14 @@ using TMPro;
 using UnityEngine.UI;
 
 /// <summary>
-/// ×ÖÄ»Êı¾İÀà£º°üº¬ÎÄ±¾ÄÚÈİºÍÏÔÊ¾³ÖĞøÊ±¼ä
+/// å­—å¹•æ•°æ®ç±»ï¼šç®¡ç†æ–‡æœ¬å†…å®¹å’Œæ˜¾ç¤ºæŒç»­æ—¶é—´
 /// </summary>
 [System.Serializable]
 public class SubtitleData
 {
     [TextArea]
-    public string text;      // ×ÖÄ»ÎÄ±¾ÄÚÈİ
-    public float duration;   // ¸Ã×ÖÄ»ÏÔÊ¾³ÖĞøÊ±¼ä£¨Ãë£©
+    public string text;      // å­—å¹•æ–‡æœ¬å†…å®¹
+    public float duration;   // è¯¥å­—å¹•æ˜¾ç¤ºæŒç»­æ—¶é—´ï¼ˆç§’ï¼‰
 
     public SubtitleData()
     {
@@ -30,45 +30,45 @@ public class SubtitleData
 
 public abstract class GameFlowManager2D : MonoBehaviour
 {
-    [Header("===== Í¨ÓÃ×é¼ş =====")]
-    public TextMeshProUGUI subtitleText;         // ×ÖÄ»×é¼ş
-    public VideoPlayer transitionVideoPlayer;     // ×ª³¡ÊÓÆµ²¥·ÅÆ÷
-    public RawImage transitionRawImage;           // ×ª³¡ÊÓÆµÏÔÊ¾
-    public string nextSceneName = "NextScene";    // ÏÂÒ»¹Ø³¡¾°Ãû³Æ
-    public float subtitleLineDelay = 2.5f;        // ×ÖÄ»Ä¬ÈÏÏÔÊ¾Ê±¼ä£¨µ±Ã»ÓĞÒôÆµÊ±Ê¹ÓÃ£©
-    public float subtitleNextLineDelay = 0.5f;        // ×ÖÄ»ÎŞ·ìÇĞ»»µ½ÏÂÒ»¾äµÄ¼ä¸ôÊ±¼ä
+    [Header("===== é€šç”¨è®¾ç½® =====")]
+    public TextMeshProUGUI subtitleText;         // å­—å¹•æ–‡æœ¬
+    public VideoPlayer transitionVideoPlayer;     // è½¬åœºè§†é¢‘æ’­æ”¾å™¨
+    public RawImage transitionRawImage;           // è½¬åœºè§†é¢‘æ˜¾ç¤º
+    public string nextSceneName = "NextScene";    // ä¸‹ä¸€åœºæ™¯åç§°
+    public float subtitleLineDelay = 2.5f;        // å­—å¹•é»˜è®¤æ˜¾ç¤ºæ—¶é—´ï¼ˆç§’ï¼Œå½“æ²¡æœ‰éŸ³é¢‘æ—¶ä½¿ç”¨ï¼‰
+    public float subtitleNextLineDelay = 0.5f;        // å­—å¹•æ— æ³•åˆ‡æ¢åˆ°ä¸‹ä¸€è¡Œçš„é—´éš”æ—¶é—´
 
-    [Header("===== ÊÓÆµÉèÖÃ =====")]
-    public float threshold = 0.1f;                // ºÚÆÁ×ªÍ¸Ã÷ãĞÖµ
+    [Header("===== è§†é¢‘è®¾ç½® =====")]
+    public float threshold = 0.1f;                // é»‘å±è½¬é€æ˜é˜ˆå€¼
 
-    // ÊÓÆµÏà¹Ø£¨protected ¹©×ÓÀàÊ¹ÓÃ£©
+    // è§†é¢‘ç›¸å…³ï¼ˆprotected ä¾›å­ç±»ä½¿ç”¨ï¼‰
     protected RenderTexture transitionRT;
     protected Material defaultRawImageMaterial;
     protected bool isVideoPrepared = false;
 
-    // ÒôÆµ¹ÜÀíÆ÷ÒıÓÃ
+    // éŸ³é¢‘ç®¡ç†å™¨å¼•ç”¨
     protected AudioManager audioManager;
 
     protected virtual void Start()
     {
-        // »ñÈ¡ÒôÆµ¹ÜÀíÆ÷ÊµÀı
+        // è·å–éŸ³é¢‘ç®¡ç†å™¨å®ä¾‹
         audioManager = AudioManager.Instance;
 
-        // ³õÊ¼Òş²Ø×ÖÄ»
+        // åˆå§‹åŒ–éšè—å­—å¹•
         if (subtitleText != null)
             subtitleText.gameObject.SetActive(false);
 
-        // ³õÊ¼»¯¹ı¶ÉÊÓÆµ
+        // åˆå§‹åŒ–è½¬åœºè§†é¢‘
         SetupTransitionVideo();
     }
 
     /// <summary>
-    /// ´¦ÀíÍÏ×§·ÅÖÃ£¨×ÓÀà±ØĞëÊµÏÖ£©
+    /// æ‹–æ”¾å¤„ç†ï¼ˆç”±å­ç±»å®ç°ï¼‰
     /// </summary>
     public abstract void HandleDrop(GameObject droppedObj, DropZone2D.ZoneType zoneType);
 
     /// <summary>
-    /// ÉèÖÃÎïÌåµÄ¿ÉÍÏ×§×´Ì¬
+    /// è®¾ç½®å¯¹è±¡çš„æ‹–æ‹½çŠ¶æ€
     /// </summary>
     protected void SetDraggable(GameObject obj, bool draggable)
     {
@@ -79,7 +79,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ÖØÖÃÍÏ×§ÎïÌåÎ»ÖÃ
+    /// é‡ç½®è¢«æ‹–æ‹½å¯¹è±¡çš„ä½ç½®
     /// </summary>
     protected void ResetDraggedObject(GameObject obj)
     {
@@ -90,7 +90,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ÏÔÊ¾µ¥ĞĞ×ÖÄ»
+    /// æ˜¾ç¤ºå•è¡Œå­—å¹•
     /// </summary>
     public virtual void ShowSubtitle(string text)
     {
@@ -102,7 +102,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ÏÔÊ¾µ¥ĞĞ×ÖÄ»²¢µÈ´ı
+    /// æ˜¾ç¤ºå•è¡Œå­—å¹•å¹¶ç­‰å¾…
     /// </summary>
     public IEnumerator ShowSubtitleAndWait(string text, float waitTime)
     {
@@ -115,7 +115,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ÏÔÊ¾µ¥ĞĞ×ÖÄ»²¢µÈ´ı£¨×Ô¶¯´ÓÒôÆµ»ñÈ¡Ê±³¤£©
+    /// æ˜¾ç¤ºå•è¡Œå­—å¹•å¹¶ç­‰å¾…ï¼ˆè‡ªåŠ¨æ ¹æ®éŸ³é¢‘å–æ¶ˆæ¯æ—¶é—´ï¼‰
     /// </summary>
     public IEnumerator ShowSubtitleAndWait(string text, AudioClip audioClip)
     {
@@ -123,16 +123,16 @@ public abstract class GameFlowManager2D : MonoBehaviour
 
         ShowSubtitle(text);
 
-        // ²¥·ÅÓïÒô
+        // æ’­æ”¾éŸ³é¢‘
         if (audioManager != null && audioClip != null)
         {
             audioManager.PlaySFX(audioClip);
-            // µÈ´ıÒôÆµ²¥·ÅÍê³É
+            // ç­‰å¾…éŸ³é¢‘æ’­æ”¾å®Œ
             yield return new WaitForSeconds(audioClip.length);
         }
         else
         {
-            // Ã»ÓĞÒôÆµÊ±Ê¹ÓÃÄ¬ÈÏÊ±³¤
+            // æ²¡æœ‰éŸ³é¢‘æ—¶ä½¿ç”¨é»˜è®¤æ—¶é—´
             yield return new WaitForSeconds(subtitleLineDelay);
         }
 
@@ -140,10 +140,10 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ÏÔÊ¾¶àĞĞ×ÖÄ»£¨Ê¹ÓÃ SubtitleData Êı×é£¬Ã¿ĞĞ×ÖÄ»¿Éµ¥¶ÀÉèÖÃ³ÖĞøÊ±¼ä£©
+    /// æ˜¾ç¤ºå¤šè¡Œå­—å¹•ï¼ˆä½¿ç”¨ SubtitleData æ•°ç»„ï¼Œæ¯è¡Œå­—å¹•å¯å•ç‹¬è®¾ç½®æŒç»­æ—¶é—´ï¼‰
     /// </summary>
-    /// <param name="keepLastLine">ÊÇ·ñ±£³Ö×îºóÒ»ĞĞÏÔÊ¾£¨true=³£×¤£¬false=×îºóÒ»ĞĞÒ²µÈ´ıºóÇå¿Õ£©</param>
-    /// <param name="subtitles">×ÖÄ»Êı¾İÊı×é</param>
+    /// <param name="keepLastLine">æ˜¯å¦ä¿æŒæœ€åä¸€è¡Œæ˜¾ç¤ºï¼ˆtrue=é©»ç•™ï¼Œfalse=æ’­å®Œä¹Ÿç­‰å¾…åæ¸…é™¤ï¼‰</param>
+    /// <param name="subtitles">å­—å¹•æ•°æ®æ•°ç»„</param>
     public virtual IEnumerator ShowMultilineSubtitle(bool keepLastLine = true, params SubtitleData[] subtitles)
     {
         if (subtitleText == null) yield break;
@@ -171,7 +171,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ÏÔÊ¾¶àĞĞ×ÖÄ»£¨±£³ÖÔ­ÓĞ¹¦ÄÜ£¬Ê¹ÓÃÍ³Ò»ÑÓ³ÙÊ±¼ä£©
+    /// æ˜¾ç¤ºå¤šè¡Œå­—å¹•ï¼ˆä¿ç•™åŸæœ‰åŠŸèƒ½ï¼Œä½¿ç”¨ç»Ÿä¸€å»¶è¿Ÿæ—¶é—´ï¼‰
     /// </summary>
     public virtual IEnumerator ShowMultilineSubtitle(bool keepLastLine = true, params string[] lines)
     {
@@ -198,10 +198,10 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ÏÔÊ¾¶àĞĞ×ÖÄ»²¢²¥·Å¶ÔÓ¦µÄÓïÒôÁĞ±í£¨×Ô¶¯´ÓÒôÆµ»ñÈ¡Ê±³¤£©
+    /// æ˜¾ç¤ºå¤šè¡Œå­—å¹•ï¼ˆå¸¦å¯¹åº”éŸ³é¢‘åˆ—è¡¨ï¼Œè‡ªåŠ¨æ ¹æ®éŸ³é¢‘å–æ¶ˆæ¯æ—¶é—´ï¼‰
     /// </summary>
-    /// <param name="keepLastLine">ÊÇ·ñ±£³Ö×îºóÒ»ĞĞÏÔÊ¾</param>
-    /// <param name="subtitleAudioPairs">×ÖÄ»ºÍÒôÆµµÄÅä¶ÔÊı×é</param>
+    /// <param name="keepLastLine">æ˜¯å¦ä¿æŒæœ€åä¸€è¡Œæ˜¾ç¤º</param>
+    /// <param name="subtitleAudioPairs">å­—å¹•éŸ³é¢‘é…å¯¹æ•°ç»„</param>
     public virtual IEnumerator ShowMultilineSubtitleWithAudio(bool keepLastLine = true, params SubtitleAudioPair[] pairs)
     {
         if (subtitleText == null) yield break;
@@ -213,7 +213,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
         {
             subtitleText.text = pairs[i].text;
 
-            // Èç¹ûÓĞ¶ÔÓ¦µÄÒôÆµ£¬²¥·Å²¢µÈ´ıÒôÆµ½áÊø
+            // æ’­æ”¾å¯¹åº”çš„éŸ³é¢‘å¹¶ç­‰å¾…éŸ³é¢‘æ’­æ”¾å®Œ
             if (audioManager != null && pairs[i].audioClip != null)
             {
                 audioManager.PlaySFX(pairs[i].audioClip);
@@ -221,7 +221,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
             }
             else
             {
-                // Ã»ÓĞÒôÆµÊ±Ê¹ÓÃÄ¬ÈÏÊ±³¤
+                // æ²¡æœ‰éŸ³é¢‘æ—¶ä½¿ç”¨é»˜è®¤æ—¶é—´
                 float duration = pairs[i].duration > 0 ? pairs[i].duration : subtitleLineDelay;
                 yield return new WaitForSeconds(duration);
             }
@@ -236,12 +236,12 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ÏÔÊ¾¶àĞĞ×ÖÄ»²¢²¥·ÅÓïÒô£¨Ê¹ÓÃ¹Ø¿¨¡¢ÆğÊ¼Ë÷ÒıºÍÎÄ±¾Êı×é£¬×Ô¶¯»ñÈ¡ÒôÆµÊ±³¤£©
+    /// æ˜¾ç¤ºå¤šè¡Œå­—å¹•ï¼ˆå¸¦è¯­éŸ³æœ—è¯»ï¼Œä½¿ç”¨å…³å¡å·è‡ªåŠ¨åŒ¹é…å¯¹åº”çš„æ–‡æœ¬æ•°ç»„ï¼Œè‡ªåŠ¨å–æ¶ˆæ¯æ—¶é—´ï¼‰
     /// </summary>
-    /// <param name="level">¹Ø¿¨±àºÅ£¨1-6£©</param>
-    /// <param name="startIndex">ÓïÒôÊı×éµÄÆğÊ¼Ë÷Òı</param>
-    /// <param name="keepLastLine">ÊÇ·ñ±£³Ö×îºóÒ»ĞĞÏÔÊ¾</param>
-    /// <param name="texts">×ÖÄ»ÎÄ±¾Êı×é</param>
+    /// <param name="level">å…³å¡ç¼–å·ï¼ˆ1-6ï¼‰</param>
+    /// <param name="startIndex">ä»ç¬¬å‡ æ¡å¼€å§‹æœ—è¯»</param>
+    /// <param name="keepLastLine">æ˜¯å¦ä¿æŒæœ€åä¸€è¡Œæ˜¾ç¤º</param>
+    /// <param name="texts">å­—å¹•æ–‡æœ¬æ•°ç»„</param>
     public virtual IEnumerator ShowMultilineSubtitleWithVoice(int level, int startIndex, bool keepLastLine = true, params string[] texts)
     {
         if (subtitleText == null) yield break;
@@ -257,7 +257,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
         {
             subtitleText.text = texts[i];
 
-            // »ñÈ¡¶ÔÓ¦Ë÷ÒıµÄÓïÒô£¨´Ó startIndex + i ¿ªÊ¼£©
+            // è·å–å¯¹åº”çš„è¯­éŸ³ç‰‡æ®µï¼ˆä» startIndex + i å¼€å§‹ï¼‰
             AudioClip clip = GetVoiceClip(level, startIndex + i);
 
             if (clip != null)
@@ -267,7 +267,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
             }
             else
             {
-                // Ã»ÓĞÓïÒôÊ±Ê¹ÓÃÄ¬ÈÏÊ±³¤
+                // æ²¡æœ‰è¯­éŸ³æ—¶ä½¿ç”¨é»˜è®¤æ—¶é—´
                 yield return new WaitForSeconds(subtitleLineDelay);
             }
 
@@ -280,15 +280,15 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// »ñÈ¡Ö¸¶¨¹Ø¿¨ºÍË÷ÒıµÄÓïÒô¼ô¼­£¨×ÓÀà¿ÉÖØĞ´£©
+    /// è·å–æŒ‡å®šå…³å¡çš„è¯­éŸ³ç‰‡æ®µï¼ˆç”±å­ç±»é‡å†™ï¼‰
     /// </summary>
     protected virtual AudioClip GetVoiceClip(int level, int index)
     {
-        // Õâ¸ö·½·¨ÓÉ×ÓÀàÖØĞ´£¬»òÕßÖ±½ÓÊ¹ÓÃ AudioManager µÄ GetVoiceClip
+        // å¦‚æœå­ç±»æ²¡æœ‰é‡å†™ï¼Œåˆ™ç›´æ¥ä½¿ç”¨ AudioManager çš„ GetVoiceClip
         return AudioManager.Instance.GetVoiceClip(level, index);
     }
 
-    // ¼ÆËã×ÖÄ»×ÜÊ±³¤
+    // è®¡ç®—å­—å¹•æ€»æ—¶é•¿
     protected float GetSubtitleTotalDuration(int level, int startIndex, int count)
     {
         if (audioManager == null) return subtitleLineDelay * count;
@@ -303,7 +303,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// Òş²Ø×ÖÄ»
+    /// éšè—å­—å¹•
     /// </summary>
     protected void HideSubtitle()
     {
@@ -312,10 +312,10 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ÎïÌå½¥ÏÔĞ§¹û£¨Ö§³Ö SpriteRenderer ºÍ CanvasGroup£©
+    /// æ¸æ˜¾æ•ˆæœï¼ˆæ”¯æŒ SpriteRenderer å’Œ CanvasGroupï¼‰
     /// </summary>
-    /// <param name="obj">Ä¿±êÎïÌå</param>
-    /// <param name="duration">½¥ÏÔ³ÖĞøÊ±¼ä</param>
+    /// <param name="obj">ç›®æ ‡å¯¹è±¡</param>
+    /// <param name="duration">æ¸æ˜¾æŒç»­æ—¶é—´</param>
     protected IEnumerator FadeInObject(GameObject obj, float duration)
     {
         if (obj == null) yield break;
@@ -356,10 +356,10 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ÎïÌå½¥ÒşĞ§¹û£¨Ö§³Ö SpriteRenderer ºÍ CanvasGroup£©
+    /// æ¸éšæ•ˆæœï¼ˆæ”¯æŒ SpriteRenderer å’Œ CanvasGroupï¼‰
     /// </summary>
-    /// <param name="obj">Ä¿±êÎïÌå</param>
-    /// <param name="duration">½¥Òş³ÖĞøÊ±¼ä</param>
+    /// <param name="obj">ç›®æ ‡å¯¹è±¡</param>
+    /// <param name="duration">æ¸éšæŒç»­æ—¶é—´</param>
     protected IEnumerator FadeOutObject(GameObject obj, float duration)
     {
         if (obj == null) yield break;
@@ -400,7 +400,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ³õÊ¼»¯¹ı¶ÉÊÓÆµ
+    /// åˆå§‹åŒ–è½¬åœºè§†é¢‘
     /// </summary>
     protected virtual void SetupTransitionVideo()
     {
@@ -443,12 +443,12 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·Å×ª³¡ÊÓÆµ²¢ÇĞ»»³¡¾°£¨×ÓÀà¿ÉÖØĞ´£©
+    /// æ’­æ”¾è½¬åœºè§†é¢‘å¹¶åˆ‡æ¢åœºæ™¯ï¼ˆç”±å­ç±»é‡å†™ï¼‰
     /// </summary>
     protected virtual IEnumerator PlayTransitionVideo()
     {
         HideSubtitle();
-        OnBeforePlayVideo(); // ×ÓÀà¿ÉÖØĞ´£¬Òş²Ø¹Ø¿¨ÌØÓĞÎïÌå
+        OnBeforePlayVideo(); // è°ƒç”¨å­ç±»é‡å†™çš„å…³å¡é€»è¾‘
 
         if (!isVideoPrepared && transitionVideoPlayer != null)
             yield return new WaitForSeconds(0.5f);
@@ -477,7 +477,7 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// ²¥·ÅÊÓÆµÇ°Òş²Ø¹Ø¿¨ÎïÌå£¨×ÓÀàÖØĞ´£©
+    /// åœ¨æ’­æ”¾è§†é¢‘å‰æ‰§è¡Œå…³å¡é€»è¾‘ï¼ˆç”±å­ç±»é‡å†™ï¼‰
     /// </summary>
     protected virtual void OnBeforePlayVideo() { }
 
@@ -504,15 +504,15 @@ public abstract class GameFlowManager2D : MonoBehaviour
 }
 
 /// <summary>
-/// ×ÖÄ»ºÍÒôÆµÅä¶ÔÀà
+/// å­—å¹•éŸ³é¢‘é…å¯¹ç±»
 /// </summary>
 [System.Serializable]
 public class SubtitleAudioPair
 {
     [TextArea]
-    public string text;        // ×ÖÄ»ÎÄ±¾
-    public AudioClip audioClip; // ¶ÔÓ¦µÄÒôÆµ
-    public float duration;     // ¿ÉÑ¡£ºÊÖ¶¯Ö¸¶¨Ê±³¤£¨0±íÊ¾×Ô¶¯´ÓÒôÆµ»ñÈ¡£©
+    public string text;        // å­—å¹•æ–‡æœ¬
+    public AudioClip audioClip; // å¯¹åº”çš„éŸ³é¢‘
+    public float duration;     // å¯é€‰å­—æ®µï¼ŒæŒ‡å®šæ—¶é—´ï¼ˆ0 è¡¨ç¤ºè‡ªåŠ¨æ ¹æ®éŸ³é¢‘è·å–ï¼‰
 
     public SubtitleAudioPair()
     {

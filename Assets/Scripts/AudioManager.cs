@@ -3,47 +3,47 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ��Ч�����ࣺ������Ч���ƺͶ�Ӧ����Ƶ����
+/// 音效管理类：管理音效名称和对应的音频片段
 /// </summary>
 [System.Serializable]
 public class SFXData
 {
-    public string name;         // ��Ч���ƣ�Ψһ��ʶ��
-    public AudioClip clip;      // ��Ч��Ƶ����
+    public string name;         // 音效名称（唯一标识）
+    public AudioClip clip;      // 音效音频片段
 }
 
 public class AudioManager : MonoBehaviour
 {
-    [Header("===== ��ƵԴ =====")]
-    public AudioSource bgmSource;      // �������ֲ�����
-    public AudioSource voiceSource;    // ����������
-    public AudioSource sfxSource;      // ��Ч������
+    [Header("===== 音频源 =====")]
+    public AudioSource bgmSource;      // 背景音乐播放器
+    public AudioSource voiceSource;    // 语音播放器
+    public AudioSource sfxSource;      // 音效播放器
 
-    [Header("===== �������� =====")]
+    [Header("===== 音量设置 =====")]
     [Range(0f, 1f)]
-    public float bgmMaxVolume = 0.8f;      // ���������������
+    public float bgmMaxVolume = 0.8f;      // 背景音乐最大音量
     [Range(0f, 1f)]
-    public float voiceMaxVolume = 1f;      // �����������
+    public float voiceMaxVolume = 1f;      // 语音最大音量
     [Range(0f, 1f)]
-    public float sfxMaxVolume = 0.9f;      // ��Ч�������
+    public float sfxMaxVolume = 0.9f;      // 音效最大音量
 
-    [Header("===== �������� =====")]
-    public AudioClip bgmClip;           // ��������
-    public float bgmFadeInDuration = 2f;   // ���ֽ���ʱ��
-    public float bgmFadeOutDuration = 1.5f; // ���ֽ���ʱ��
+    [Header("===== 背景音乐 =====")]
+    public AudioClip bgmClip;           // 背景音乐
+    public float bgmFadeInDuration = 2f;   // 音乐渐入时间
+    public float bgmFadeOutDuration = 1.5f; // 音乐渐出时间
 
-    [Header("===== �����б������ؿ����飩=====")]
-    public AudioClip[] level1Voices;    // ��һ������
-    public AudioClip[] level2Voices;    // �ڶ�������
-    public AudioClip[] level3Voices;    // ����������
-    public AudioClip[] level4Voices;    // ���Ĺ�����
-    public AudioClip[] level5Voices;    // ���������
-    public AudioClip[] level6Voices;    // ����������
+    [Header("===== 语音列表（按关卡分组）=====")]
+    public AudioClip[] level1Voices;    // 第一关语音
+    public AudioClip[] level2Voices;    // 第二关语音
+    public AudioClip[] level3Voices;    // 第三关语音
+    public AudioClip[] level4Voices;    // 第四关语音
+    public AudioClip[] level5Voices;    // 第五关语音
+    public AudioClip[] level6Voices;    // 第六关语音
 
-    [Header("===== ��Ч�б� =====")]
-    public SFXData[] sfxList;           // ��Ч�б������� + ��Ƶ��
+    [Header("===== 音效列表 =====")]
+    public SFXData[] sfxList;           // 音效列表（名称 + 音频）
 
-    private Dictionary<string, AudioClip> sfxDict;  // ��Ч���Ƶ���Ƶ��ӳ���ֵ�
+    private Dictionary<string, AudioClip> sfxDict;  // 音效名称到音频的映射字典
     private static AudioManager instance;
     public static AudioManager Instance
     {
@@ -77,7 +77,7 @@ public class AudioManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
 
-        // ��ʼ����ƵԴ
+        // 初始化音频源
         if (bgmSource == null)
             bgmSource = gameObject.AddComponent<AudioSource>();
         if (voiceSource == null)
@@ -85,23 +85,23 @@ public class AudioManager : MonoBehaviour
         if (sfxSource == null)
             sfxSource = gameObject.AddComponent<AudioSource>();
 
-        // ���ñ������ֲ�����
+        // 设置背景音乐播放器
         bgmSource.loop = true;
         bgmSource.playOnAwake = false;
         bgmSource.clip = bgmClip;
         bgmSource.volume = 0f;
 
-        // ��������������
+        // 设置语音播放器
         voiceSource.loop = false;
         voiceSource.playOnAwake = false;
         voiceSource.volume = voiceMaxVolume;
 
-        // ������Ч������
+        // 设置音效播放器
         sfxSource.loop = false;
         sfxSource.playOnAwake = false;
         sfxSource.volume = sfxMaxVolume;
 
-        // ��ʼ����Ч�ֵ�
+        // 初始化音效字典
         InitSFXDict();
     }
 
@@ -111,7 +111,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ��ʼ����Ч�ֵ䣬������ת��Ϊ Dictionary �Ա���ٲ���
+    /// 初始化音效字典，将列表转换为 Dictionary 以便快速查找
     /// </summary>
     private void InitSFXDict()
     {
@@ -128,14 +128,14 @@ public class AudioManager : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning($"��Ч�����ظ���{sfx.name}��������");
+                    Debug.LogWarning($"音效名称重复：{sfx.name}，已忽略");
                 }
             }
         }
     }
 
     /// <summary>
-    /// ���ű������֣����Ե����������
+    /// 播放背景音乐（带淡入效果）
     /// </summary>
     public void PlayBGM()
     {
@@ -155,7 +155,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ֹͣ�������֣��������������壩
+    /// 停止背景音乐（带淡出并销毁）
     /// </summary>
     public void StopBGMAndDestroy()
     {
@@ -252,26 +252,26 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ������Ч��ͨ����Ч���ƣ�
+    /// 播放音效（通过音效名称）
     /// </summary>
-    /// <param name="sfxName">��Ч���ƣ���Ӧ SFXData �е� name��</param>
+    /// <param name="sfxName">音效名称（对应 SFXData 中的 name）</param>
     public void PlaySFX(string sfxName)
     {
         if (string.IsNullOrEmpty(sfxName))
         {
-            Debug.LogWarning("��Ч����Ϊ��");
+            Debug.LogWarning("音效名称为空");
             return;
         }
 
         if (sfxDict == null || !sfxDict.TryGetValue(sfxName, out AudioClip clip))
         {
-            Debug.LogWarning($"��Ч�����ڣ�{sfxName}");
+            Debug.LogWarning($"音效不存在：{sfxName}");
             return;
         }
 
         if (clip == null)
         {
-            Debug.LogWarning($"��Ч����Ϊ�գ�{sfxName}");
+            Debug.LogWarning($"音效为空：{sfxName}");
             return;
         }
 
@@ -279,7 +279,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ������Ч��ͨ�� AudioClip�������ɽӿڣ�
+    /// 播放音效（通过 AudioClip，供外部接口调用）
     /// </summary>
     public void PlaySFX(AudioClip clip)
     {
@@ -291,7 +291,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ��������Ƿ����ڲ���
+    /// 检查语音是否正在播放
     /// </summary>
     public bool IsVoicePlaying()
     {
@@ -299,7 +299,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// �����Ч�Ƿ����ڲ���
+    /// 检查音效是否正在播放
     /// </summary>
     public bool IsSFXPlaying()
     {
@@ -307,7 +307,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ֹͣ��ǰ����
+    /// 停止当前语音
     /// </summary>
     public void StopVoice()
     {
@@ -315,7 +315,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ֹͣ��ǰ��Ч
+    /// 停止当前音效
     /// </summary>
     public void StopSFX()
     {
@@ -323,7 +323,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ���ñ�����������
+    /// 设置背景音乐音量
     /// </summary>
     public void SetBGMVolume(float volume)
     {
@@ -332,7 +332,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ������������
+    /// 设置语音音量
     /// </summary>
     public void SetVoiceVolume(float volume)
     {
@@ -341,7 +341,7 @@ public class AudioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ������Ч����
+    /// 设置音效音量
     /// </summary>
     public void SetSFXVolume(float volume)
     {

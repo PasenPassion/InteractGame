@@ -13,19 +13,19 @@ public class MachineGlowEffect : MonoBehaviour
     public float particleSpeed = 4f;
     [Range(10, 80)]
     public int particleEmissionRate = 45;
-    public float particleSize = 0.12f;
+    public float particleSize = 0.6f;
 
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
     private ParticleSystem particleSystem;
+
+    public Material glowMaterial;
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer != null)
             originalColor = spriteRenderer.color;
-
-        CreateParticleSystem();
     }
 
     private void CreateParticleSystem()
@@ -34,6 +34,7 @@ public class MachineGlowEffect : MonoBehaviour
         particleObj.transform.SetParent(transform);
         particleObj.transform.localPosition = Vector3.zero;
         particleObj.transform.localScale = Vector3.one;
+        particleObj.transform.rotation = Quaternion.identity * Quaternion.Euler(0, 0, 90);
 
         particleSystem = particleObj.AddComponent<ParticleSystem>();
         particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -54,8 +55,13 @@ public class MachineGlowEffect : MonoBehaviour
 
         var shape = particleSystem.shape;
         shape.enabled = true;
-        shape.shapeType = ParticleSystemShapeType.Sphere;
-        shape.radius = 0.3f;
+        shape.shapeType = ParticleSystemShapeType.Cone;
+        shape.radius = 0.9f;
+        shape.arc = 360f;
+        shape.angle = 6.31f;
+        shape.radiusThickness = 0.05f;
+        shape.scale = new Vector3(1.54f, 1f, 1f);
+
 
         var colorOverLifetime = particleSystem.colorOverLifetime;
         colorOverLifetime.enabled = true;
@@ -71,12 +77,15 @@ public class MachineGlowEffect : MonoBehaviour
         sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0f));
 
         var renderer = particleObj.GetComponent<ParticleSystemRenderer>();
-        renderer.material = new Material(Shader.Find("Particles/Standard Unlit"));
+        renderer.material = glowMaterial;
         renderer.material.color = glowColor;
+        renderer.sortingOrder = 2;
     }
 
     public void PlayGlow()
     {
+        if (particleSystem == null)
+            CreateParticleSystem();
         if (particleSystem != null)
             particleSystem.Play();
     }

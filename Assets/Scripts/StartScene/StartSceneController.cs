@@ -144,7 +144,7 @@ public class StartSceneController : MonoBehaviour
 
     void OnTransitionVideoFinished(VideoPlayer vp)
     {
-        SceneManager.LoadScene("Zone1");
+        SceneManager.LoadScene("Zone5");
     }
 
     void OnDestroy()

@@ -37,6 +37,7 @@ public class Zone5GameManager : GameFlowManager2D
     [Range(0f, 2f)]
     public float glowIntensity = 0.6f;
     public float glowPulseSpeed = 8f;
+    public Material glowMaterial;
 
     private bool stepLeftDone = false;
     private bool stepRightDone = false;
@@ -281,7 +282,8 @@ public class Zone5GameManager : GameFlowManager2D
             glowEffect = machine.AddComponent<MachineGlowEffect>();
             glowEffect.glowColor = this.glowColor;
             glowEffect.glowIntensity = this.glowIntensity;
-            glowEffect.glowPulseSpeed = this.glowPulseSpeed;
+            glowEffect.glowPulseSpeed = this.glowPulseSpeed;   
+            glowEffect.glowMaterial = this.glowMaterial;
         }
 
         SpriteRenderer sr = machine.GetComponent<SpriteRenderer>();

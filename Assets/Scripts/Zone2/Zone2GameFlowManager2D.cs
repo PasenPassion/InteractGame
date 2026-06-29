@@ -5,19 +5,19 @@ using UnityEngine.Video;
 
 public class Zone2GameFlowManager2D : GameFlowManager2D
 {
-    [Header("===== µÚ¶ş¹Ø£º¿ÉÍÏ×§ÎïÌå =====")]
+    [Header("===== ç¬¬äºŒå…³ï¼šç¨»è‹—æ‹–æ‹½è®¾ç½® =====")]
     public GameObject riceSeedling1;
     public GameObject riceSeedling2;
 
-    [Header("===== µÚ¶ş¹Ø£ºµşÍ¼ÎïÌå =====")]
+    [Header("===== ç¬¬äºŒå…³ï¼šè¦†ç›–å›¾è®¾ç½® =====")]
     public GameObject leftFieldOverlay;
     public GameObject rightFieldOverlay;
     public GameObject fullFieldOverlay;
 
-    [Header("===== µÚ¶ş¹Ø£ºÊ±¼äÉèÖÃ =====")]
+    [Header("===== ç¬¬äºŒå…³ï¼šæ—¶é—´è®¾ç½® =====")]
     public float seedlingFadeInDuration = 1.5f;
 
-    // µÚ¶ş¹ØÄÚ²¿×´Ì¬
+    // ç¬¬äºŒå…³å†…éƒ¨çŠ¶æ€
     private bool leftFieldPlanted = false;
     private bool rightFieldPlanted = false;
     private bool initialSubtitleDone = false;
@@ -30,25 +30,25 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
 
     protected override void Start()
     {
-        // µ÷ÓÃ»ùÀà³õÊ¼»¯ÊÓÆµºÍ×ÖÄ»
+        // è°ƒç”¨çˆ¶ç±»å¼€å§‹ï¼ˆæ’­æ”¾è§†é¢‘/å­—å¹•ï¼‰
         base.Start();
 
-        // È»ºó¸²¸ÇµÚ¶ş¹ØÌØÓĞµÄ³õÊ¼×´Ì¬
-        // ÏÈÒş²Ø»ùÀà¿ÉÄÜÏÔÊ¾µÄ¶«Î÷£¨Èç¹ûĞèÒª£©
+        // ç„¶åè¦†ç›–ç¬¬äºŒå…³ç‹¬æœ‰çš„åˆå§‹çŠ¶æ€
+        // ç¡®ä¿å…³å¡å¼€å§‹æ—¶æ˜¾ç¤ºçš„å¯¹è±¡éƒ½éšè—äº†
         if (subtitleText != null) subtitleText.gameObject.SetActive(false);
 
-        // ¼ÇÂ¼³õÊ¼Î»ÖÃ
+        // è®°å½•åˆå§‹ä½ç½®
         if (riceSeedling1 != null)
             riceSeedling1OriginalPos = riceSeedling1.transform.position;
         if (riceSeedling2 != null)
             riceSeedling2OriginalPos = riceSeedling2.transform.position;
 
-        // ³õÊ¼×´Ì¬£ºÒş²ØËùÓĞµşÍ¼
+        // åˆå§‹çŠ¶æ€ï¼šéšè—æ‰€æœ‰çš„è¦†ç›–å›¾
         if (leftFieldOverlay != null) leftFieldOverlay.SetActive(false);
         if (rightFieldOverlay != null) rightFieldOverlay.SetActive(false);
         if (fullFieldOverlay != null) fullFieldOverlay.SetActive(false);
 
-        // ³õÊ¼Òş²ØÑíÃç£¨µÈ×ÖÄ»²¥·ÅÍêºó½¥ÏÔ£©
+        // åˆå§‹åŒ–ç¨»è‹—ï¼ˆéšè—ï¼Œç­‰å­—å¹•å®Œå†æ˜¾ç¤ºï¼‰
         if (riceSeedling1 != null)
         {
             riceSeedling1.SetActive(false);
@@ -60,17 +60,17 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
             SetDraggable(riceSeedling2, false);
         }
 
-        // ¿ªÊ¼µÚ¶ş¹ØµÄ³õÊ¼×ÖÄ»Á÷³Ì
+        // åˆå§‹åŒ–ç¬¬äºŒå…³çš„åˆå§‹å­—å¹•åºåˆ—
         StartCoroutine(Level2InitialSequence());
     }
 
     IEnumerator Level2InitialSequence()
     {
-        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 0, true, "ÃæÇ°Õâ¿é¿ÕÖÃµÄË®ÌïÏñÒ»Ãæ¾µ×Ó£¬ÕıµÈ×ÅÄãÎªËü²åÑí"));
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 0, true, "é¢å‰è¿™å—ç©ºç½®çš„æ°´ç”°åƒä¸€é¢é•œå­ï¼Œæ­£ç­‰ç€ä½ ä¸ºå®ƒæ’ç§§"));
 
         yield return StartCoroutine(FadeInBothSeedlings());
 
-        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 1, true, "ÇëÑ¡ÔñÒ»ÖêÑíÃç²åÏÂÈ¥°É£¬¼ûÖ¤ÉúÃüÈçºÎÆÌÂú´óµØ"));
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 1, true, "è¯·å°†é€‰æ‹©ä¸€æ ªç§§è‹—æ’ä¸‹å»å§ï¼Œè§è¯ç”Ÿå‘½å¦‚ä½•é“ºæ»¡å¤§åœ°"));
 
         SetDraggable(riceSeedling1, true);
         SetDraggable(riceSeedling2, true);
@@ -78,7 +78,7 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
     }
 
     /// <summary>
-    /// Á½ÖêÑíÃçÍ¬Ê±½¥ÏÔ£¨Ê¹ÓÃ»ùÀà FadeInObject£©
+    /// ä¸¤æ ªç¨»è‹—åŒæ—¶æ¸æ˜¾ï¼ˆä½¿ç”¨çˆ¶ç±» FadeInObjectï¼‰
     /// </summary>
     IEnumerator FadeInBothSeedlings()
     {
@@ -136,7 +136,7 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
                 }
                 else if (!leftFieldPlanted)
                 {
-                    ShowSubtitle("ÇëÏÈ´Ó×ó±ß¿ªÊ¼²åÑí°É£¡");
+                    ShowSubtitle("è¯·å…ˆä»å·¦è¾¹å¼€å§‹æ’ç§§å§ï¼");
                     ResetDraggedObject(droppedObj);
                 }
                 else
@@ -153,28 +153,28 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
 
     IEnumerator LeftFieldSequence(GameObject seedlingObj)
     {
-        // ¼ÇÂ¼±»Ê¹ÓÃµÄÑíÃç
+        // è®°å½•ä½¿ç”¨çš„ç§§è‹—
         if (seedlingObj == riceSeedling1)
             seedling1Used = true;
         else if (seedlingObj == riceSeedling2)
             seedling2Used = true;
 
-        // Òş²Ø±»ÍÏ×§µÄÑíÃç
+        // éšè—è¢«æ‹–æ‹½çš„å¯¹è±¡
         seedlingObj.SetActive(false);
         SetDraggable(seedlingObj, false);
 
-        // ½ûÓÃÊ£ÏÂÄÇÖêÑíÃçµÄ½»»¥£¨Èç¹û»¹´æÔÚÇÒÎ´±»Ê¹ÓÃ£©
+        // ç¦ç”¨å‰©ä½™ç§§è‹—çš„äº¤äº’ï¼ˆé˜²æ­¢é‡å¤ä½¿ç”¨ï¼‰
         DisableRemainingSeedlingDrag();
 
-        // ÏÔÊ¾×ó°ë±ßµ¾Ìï²åÂúµÄµşÍ¼
+        // æ˜¾ç¤ºå·¦è¾¹çš„ç¨»ç”°è¦†ç›–å›¾
         if (leftFieldOverlay != null) leftFieldOverlay.SetActive(true);
 
-        // ÏÔÊ¾×ÖÄ»£¨´ËÊ±ÁíÒ»ÖêÑíÃç²»¿ÉÍÏ×§£©
+        // æ˜¾ç¤ºå­—å¹•ï¼Œæ­¤æ—¶å¦ä¸€æ ªä¸èƒ½è¢«æ‹–æ‹½
         yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 2, false,
-            "×ó°ë±ßµÄµ¾ÌïË²¼ä±»ÂÌÉ«¸²¸Ç",
-            "ÔÙ½ÓÔÙÀ÷£¬ÈÃÊ£ÏÂµÄ°ë¿éË®ÌïÒ²³äÂúÉú»ú£¡"));
+            "å·¦åŠè¾¹çš„ç¨»ç”°ç¬é—´è¢«ç»¿è‰²è¦†ç›–",
+            "å†æ¥å†å‰ï¼Œè®©å‰©ä¸‹çš„åŠå—æ°´ç”°ä¹Ÿå……æ»¡ç”Ÿæœºï¼"));
 
-        // ×ÖÄ»ÏÔÊ¾Íê£¬»Ö¸´Ê£ÏÂÄÇÖêÑíÃçµÄ½»»¥
+        // å­—å¹•æ˜¾ç¤ºå®Œï¼Œæ¢å¤å‰©ä½™ç§§è‹—çš„äº¤äº’
         EnableRemainingSeedlingDrag();
 
         leftFieldPlanted = true;
@@ -182,34 +182,34 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
 
     IEnumerator RightFieldSequence(GameObject seedlingObj)
     {
-        // ¼ÇÂ¼±»Ê¹ÓÃµÄÑíÃç
+        // è®°å½•ä½¿ç”¨çš„ç§§è‹—
         if (seedlingObj == riceSeedling1)
             seedling1Used = true;
         else if (seedlingObj == riceSeedling2)
             seedling2Used = true;
 
-        // Òş²Ø±»ÍÏ×§µÄÑíÃç
+        // éšè—è¢«æ‹–æ‹½çš„å¯¹è±¡
         seedlingObj.SetActive(false);
         SetDraggable(seedlingObj, false);
 
-        // ½ûÓÃÊ£ÏÂÄÇÖêÑíÃçµÄ½»»¥£¨Èç¹û»¹´æÔÚÇÒÎ´±»Ê¹ÓÃ£©
+        // ç¦ç”¨å‰©ä½™ç§§è‹—çš„äº¤äº’ï¼ˆé˜²æ­¢é‡å¤ä½¿ç”¨ï¼‰
         DisableRemainingSeedlingDrag();
 
-        // ÏÔÊ¾ÓÒ°ë±ßµ¾Ìï²åÂúµÄµşÍ¼
+        // æ˜¾ç¤ºå³è¾¹çš„ç¨»ç”°è¦†ç›–å›¾
         if (rightFieldOverlay != null) rightFieldOverlay.SetActive(true);
         if (fullFieldOverlay != null) fullFieldOverlay.SetActive(true);
 
-        // ÏÔÊ¾×ÖÄ»£¨´ËÊ±ÁíÒ»ÖêÑíÃç²»¿ÉÍÏ×§£©
-        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 4, true, "Õû¸öÌïÒ°¶¼ÅûÉÏÁË´äÂÌµÄĞÂ×°£¬µ¾ÀËÇáÒ¡£¬ÂúÑÛ¶¼ÊÇÏ£Íû"));
-        // ×¢Òâ£ºÕâÀïÊÇ×îºóÒ»Öê£¬²»ĞèÒª»Ö¸´½»»¥£¬Ö±½Ó²¥·ÅÊÓÆµ
+        // æ˜¾ç¤ºå­—å¹•ï¼Œæ­¤æ—¶å¦ä¸€æ ªä¸èƒ½è¢«æ‹–æ‹½
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 4, true, "æ•´ä¸ªç”°é‡éƒ½æŠ«ä¸Šäº†ç¿ ç»¿çš„æ–°è£…ï¼Œç¨»æµªè½»æ‘‡ï¼Œæ»¡çœ¼éƒ½æ˜¯å¸Œæœ›"));
+        // æ³¨æ„ï¼šè¿™æ˜¯æœ€åä¸€å¥ï¼Œæ‰€ä»¥è¦æ¢å¤åˆ°çˆ¶ç±»ç›´æ¥æ’­æ”¾è§†é¢‘
         StartCoroutine(PlayTransitionVideo());
-        StartCoroutine(ShowMultilineSubtitleWithVoice(2, 5, false, "È»¶ø¡­¡­Ñô¹âºÍÓêÂ¶×ÌÑø×Åµ¾Ãç£¬Ò²»½ĞÑÁË²»ËÙÖ®¿Í"));
+        StartCoroutine(ShowMultilineSubtitleWithVoice(2, 5, false, "ç„¶è€Œâ€¦â€¦é˜³å…‰å’Œé›¨éœ²æ»‹å…»ç€ç¨»è‹—ï¼Œä¹Ÿå”¤é†’äº†ä¸é€Ÿä¹‹å®¢"));
 
         rightFieldPlanted = true;
     }
 
     /// <summary>
-    /// ½ûÓÃÊ£ÏÂÄÇÖêÎ´±»Ê¹ÓÃµÄÑíÃçµÄÍÏ×§
+    /// ç¦ç”¨å‰©ä½™çš„æœªä½¿ç”¨çš„ç§§è‹—çš„æ‹–æ‹½
     /// </summary>
     private void DisableRemainingSeedlingDrag()
     {
@@ -224,7 +224,7 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
     }
 
     /// <summary>
-    /// »Ö¸´Ê£ÏÂÄÇÖêÎ´±»Ê¹ÓÃµÄÑíÃçµÄÍÏ×§
+    /// æ¢å¤å‰©ä½™çš„æœªä½¿ç”¨çš„ç§§è‹—çš„æ‹–æ‹½
     /// </summary>
     private void EnableRemainingSeedlingDrag()
     {
