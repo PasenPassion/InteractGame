@@ -30,12 +30,6 @@ public class UI_panel : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         SceneManager.sceneLoaded += OnSceneLoaded;
 
-        Canvas canvas = gameObject.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 999;
-        gameObject.AddComponent<CanvasScaler>();
-        gameObject.AddComponent<GraphicRaycaster>();
-
         GameObject prefab = Resources.Load<GameObject>("Prefabs/UIpanel");
         if (prefab == null)
         {
@@ -47,8 +41,8 @@ public class UI_panel : MonoBehaviour
         go.name = "UIpanel_Instance";
         panelRoot = go;
 
-        returnButton = panelRoot.transform.Find("ReturnButton")?.GetComponent<Button>();
-        keepOnButton = panelRoot.transform.Find("KeepOnButton")?.GetComponent<Button>();
+        returnButton = panelRoot.transform.GetChild(0).Find("ReturnButton")?.GetComponent<Button>();
+        keepOnButton = panelRoot.transform.GetChild(0).Find("KeepOnButton")?.GetComponent<Button>();
 
         if (returnButton != null)
             returnButton.onClick.AddListener(ReturnToStart);
@@ -123,7 +117,7 @@ public class UI_panel : MonoBehaviour
     }
 
     public void ReturnToStart()
-    {   
+    {
         AudioManager.Instance?.PlaySFX("pop_up");
         panelRoot.SetActive(false);
         SceneManager.LoadScene("StartScene");

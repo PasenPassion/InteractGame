@@ -194,17 +194,11 @@ public class AudioManager : MonoBehaviour
         bgmSource.volume = to;
     }
 
-    /// <summary>
-    /// �������������ݹؿ���������
-    /// </summary>
-    /// <param name="level">�ؿ���ţ�1-6��</param>
-    /// <param name="index">�ùؿ�����������</param>
     public void PlayVoice(int level, int index)
     {
         AudioClip clip = GetVoiceClip(level, index);
         if (clip == null)
         {
-            Debug.LogWarning($"���������ڣ���{level}�أ�����{index}");
             return;
         }
 
@@ -213,7 +207,19 @@ public class AudioManager : MonoBehaviour
         voiceSource.Play();
     }
 
-    private AudioClip GetVoiceClip(int level, int index)
+    public void PlayVoice(AudioClip clip)
+    {
+        if (clip == null)
+        {
+            return;
+        }
+
+        voiceSource.Stop();
+        voiceSource.clip = clip;
+        voiceSource.Play();
+    }
+
+    public AudioClip GetVoiceClip(int level, int index)
     {
         switch (level)
         {
@@ -277,6 +283,9 @@ public class AudioManager : MonoBehaviour
     /// </summary>
     public void PlaySFX(AudioClip clip)
     {
+        Debug.Log(1);
+        Debug.Log(clip);
+        Debug.Log(sfxSource);
         if (clip == null || sfxSource == null) return;
         sfxSource.PlayOneShot(clip);
     }

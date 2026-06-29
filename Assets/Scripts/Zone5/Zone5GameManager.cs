@@ -77,7 +77,7 @@ public class Zone5GameManager : GameFlowManager2D
         SetDraggable(ricePile1, false);
         SetDraggable(ricePile2, false);
 
-        ShowSubtitle("你看，这就是我们刚刚在田间收割好的水稻");
+        StartCoroutine(ShowMultilineSubtitleWithVoice(5, 0, false, "你看，这就是我们刚刚在田间收割好的水稻"));
 
         StartCoroutine(FadeInObject(ricePile1, fadeDuration));
         StartCoroutine(OpeningSubtitleSequence());
@@ -88,9 +88,13 @@ public class Zone5GameManager : GameFlowManager2D
 
     private IEnumerator OpeningSubtitleSequence()
     {
-        yield return new WaitForSeconds(subtitleLineDelay);
+        // 先计算字幕总时长（需要提前知道）
+        float subtitleTotalDuration = GetSubtitleTotalDuration(5, 0, 1);
+        // 播放48小时特效，但确保它的总时间 <= 字幕总时长
+        float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
+        yield return new WaitForSeconds(effectDuration);
 
-        yield return StartCoroutine(ShowMultilineSubtitle(false,
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(5, 1, true,
             "但这里面还惨杂着石子、稻壳等杂物，无法直接食用",
             "先把它们拖到左边的四台机器里，按顺序加工吧"
         ));
@@ -155,7 +159,7 @@ public class Zone5GameManager : GameFlowManager2D
 
         StartCoroutine(FadeInObject(ricePile2, fadeDuration));
 
-        yield return StartCoroutine(ShowMultilineSubtitle(false,
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(5, 5, true,
             "我们得到了一堆干净许多的糙米，不过它们看起来还有点黄",
             "快把这些糙米送进右边的机器里，开启最终的加工工序"
         ));
@@ -201,10 +205,17 @@ public class Zone5GameManager : GameFlowManager2D
     private IEnumerator LeftMachineSubtitleRoutine()
     {
         yield return new WaitForSeconds(0.3f);
-        ShowSubtitle("机器轰鸣！他们正在进行加工");
-        yield return new WaitForSeconds(2f);
-        ShowSubtitle("这些机器会帮助我们把米堆中的石子和谷壳等杂质过滤掉");
-        yield return new WaitForSeconds(5.5f);
+        StartCoroutine(ShowMultilineSubtitleWithVoice(5, 3, false, "机器轰鸣！他们正在进行加工"));
+        // 先计算字幕总时长
+        float subtitleTotalDuration = GetSubtitleTotalDuration(5, 3, 1);
+        float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
+        yield return new WaitForSeconds(effectDuration);
+
+        StartCoroutine(ShowMultilineSubtitleWithVoice(5, 4, false, "这些机器会帮助我们把米堆中的石子和谷壳等杂质过滤掉"));
+        // 先计算字幕总时长
+        subtitleTotalDuration = GetSubtitleTotalDuration(5, 4, 1);
+        effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
+        yield return new WaitForSeconds(effectDuration);
     }
 
     private IEnumerator RightMachineSequence()
@@ -224,9 +235,12 @@ public class Zone5GameManager : GameFlowManager2D
         yield return StartCoroutine(FadeInObject(ricePile3, fadeDuration));
 
 
-        ShowSubtitle("看，一堆晶莹剔透、颗粒饱满的优质大米诞生了");
+        StartCoroutine(ShowMultilineSubtitleWithVoice(5, 8, false, "看，一堆晶莹剔透、颗粒饱满的优质大米诞生了"));
 
-        yield return new WaitForSeconds(4f);
+        // 先计算字幕总时长
+        float subtitleTotalDuration = GetSubtitleTotalDuration(5, 8, 1);
+        float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
+        yield return new WaitForSeconds(effectDuration);
 
         if (AudioManager.Instance != null)
         {
@@ -252,8 +266,11 @@ public class Zone5GameManager : GameFlowManager2D
 
     private IEnumerator RightMachineSubtitleRoutine()
     {
-        ShowSubtitle("一起期待大米的终极华丽变身！");
-        yield return new WaitForSeconds(3f);
+        StartCoroutine(ShowMultilineSubtitleWithVoice(5, 7, false, "一起期待大米的终极华丽变身！"));
+        // 先计算字幕总时长
+        float subtitleTotalDuration = GetSubtitleTotalDuration(5, 8, 1);
+        float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
+        yield return new WaitForSeconds(effectDuration);
     }
 
     private IEnumerator ShakeMachine(GameObject machine, Vector3 originalPos, float duration)

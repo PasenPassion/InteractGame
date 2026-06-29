@@ -53,11 +53,48 @@ MonoBehaviour:
   bgmClip: {fileID: 8300000, guid: 2944431201acf674396b0aff32c9392f, type: 3}
   bgmFadeInDuration: 3
   bgmFadeOutDuration: 3
-  level1Voices: []
-  level2Voices: []
-  level3Voices: []
-  level4Voices: []
-  level5Voices: []
+  level1Voices:
+  - {fileID: 8300000, guid: 4bd184458ad18b541bb312ffa56c25c0, type: 3}
+  - {fileID: 8300000, guid: 1de66a906184cb24bb8e391227aa07cb, type: 3}
+  - {fileID: 8300000, guid: 554f7c950a22a16499813715bcfd0d43, type: 3}
+  - {fileID: 8300000, guid: f9fd4fff26a2d3d43b6c5cac03de3a1d, type: 3}
+  - {fileID: 8300000, guid: c762fe1937aa21b4c8f689ee58fd7393, type: 3}
+  - {fileID: 8300000, guid: f6f80d81aeb3407459a5ec4b631a2a75, type: 3}
+  - {fileID: 8300000, guid: 30a0be59c210cfa4f8df8476ecdf164f, type: 3}
+  - {fileID: 8300000, guid: b06c9b241ab79d04b99945cd633f3e17, type: 3}
+  - {fileID: 8300000, guid: 6aaac86d0f3c3b544881fd970898e27f, type: 3}
+  - {fileID: 8300000, guid: e1bcd24c4336fb3469fbbafeb2b9f1a5, type: 3}
+  - {fileID: 8300000, guid: 1405e22c2f7fb394b9df2204e4e47bbd, type: 3}
+  - {fileID: 8300000, guid: 5b0788ae7c3d21c4a930f7f17880c2f2, type: 3}
+  level2Voices:
+  - {fileID: 8300000, guid: 7df557decf4f8d24f9514873d3841c3e, type: 3}
+  - {fileID: 8300000, guid: 18f7dada26da3fd4886babef4acabb90, type: 3}
+  - {fileID: 8300000, guid: 25891f44be797fb44969c0c995ecaf1c, type: 3}
+  - {fileID: 8300000, guid: 4fc46be5551da7148a62cdc6a23d9c88, type: 3}
+  - {fileID: 8300000, guid: 64c62b341f436fd44929238270be9510, type: 3}
+  - {fileID: 8300000, guid: 362c8bfe3634bae4bbcfa4bb6b75e6eb, type: 3}
+  level3Voices:
+  - {fileID: 8300000, guid: 1b81bdc53d1e4294581c8650dbc5e65f, type: 3}
+  - {fileID: 8300000, guid: 4e3e7a19ca8b68c4c9fa84bd9f99c7fa, type: 3}
+  - {fileID: 8300000, guid: e8ee89db28bbb1a4e8e100883856ce96, type: 3}
+  - {fileID: 8300000, guid: 0bbcc49a805b33c49868e434eb7965db, type: 3}
+  - {fileID: 8300000, guid: cf67092e252476045ae034eccf3d29db, type: 3}
+  - {fileID: 8300000, guid: cc0ed868ca171cd4c84c19b035479db7, type: 3}
+  - {fileID: 8300000, guid: 82da4df0d88ae374eb8e72dc0220777b, type: 3}
+  level4Voices:
+  - {fileID: 8300000, guid: 87f644df6e40cdf4c93067c0a5077bd3, type: 3}
+  - {fileID: 8300000, guid: 4c566a507fa22c744ad7d54e4e49c636, type: 3}
+  - {fileID: 8300000, guid: 3aa4eb93bceaabd4784286c4be6bb86b, type: 3}
+  level5Voices:
+  - {fileID: 8300000, guid: ab5ba6a9e829da94fa933f26e5d5028e, type: 3}
+  - {fileID: 8300000, guid: 7851f3fbe5f868f4492e2ef781164706, type: 3}
+  - {fileID: 8300000, guid: 6e83f3f89d7dc5e44886527ffd247a63, type: 3}
+  - {fileID: 8300000, guid: 6bee214f8acf13947a8398d15ceb4d79, type: 3}
+  - {fileID: 8300000, guid: dc536f4b698617648ba1d597910c58ae, type: 3}
+  - {fileID: 8300000, guid: 591b0632e56575f41a01829b64cef58b, type: 3}
+  - {fileID: 8300000, guid: bfe816b622b7d614e89bf5d404f3d82f, type: 3}
+  - {fileID: 8300000, guid: 99dc5ff64f86cbd45ac2c96fd929132b, type: 3}
+  - {fileID: 8300000, guid: 5950f96d3f6878c40a921bbf850c1429, type: 3}
   level6Voices: []
   sfxList:
   - name: pop_down

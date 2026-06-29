@@ -202,18 +202,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
-    - target: {fileID: 6846434621118205465, guid: 35f63c94685b8f84db25e58e3cdef22a, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -369.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6846434621118205465, guid: 35f63c94685b8f84db25e58e3cdef22a, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 195.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6973768709046072177, guid: 35f63c94685b8f84db25e58e3cdef22a, type: 3}
-      propertyPath: m_text
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 9219760720484458996, guid: 35f63c94685b8f84db25e58e3cdef22a, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -5176,7 +5164,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 933341659}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 9848c48d3ae901b4da27202411e016f8, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 0311928aaf452c443a9e2fa0925083e6, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
