@@ -226,7 +226,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 146532341}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 8977e4b820073834da96c5fb5ed2755e, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 8c8d28546898473438004eec1f5f8e11, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -1191,6 +1191,7 @@ MonoBehaviour:
   transitionRawImage: {fileID: 66261397}
   nextSceneName: Zone4
   subtitleLineDelay: 3.5
+  subtitleNextLineDelay: 0.5
   threshold: 0.1
   whiteDuck: {fileID: 1815097606}
   yellowDuck: {fileID: 1227287043}

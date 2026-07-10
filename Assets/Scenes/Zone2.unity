@@ -226,7 +226,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 146532341}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: ca84c32e6f892b54fbc52e9e627f0b50, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 2d1329cc26ce2d440973a9c7aedcf997, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -1391,6 +1391,7 @@ MonoBehaviour:
   transitionRawImage: {fileID: 66261397}
   nextSceneName: Zone3
   subtitleLineDelay: 3.5
+  subtitleNextLineDelay: 0.5
   threshold: 0
   riceSeedling1: {fileID: 1708751202}
   riceSeedling2: {fileID: 1083754641}

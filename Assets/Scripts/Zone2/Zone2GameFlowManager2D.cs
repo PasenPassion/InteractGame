@@ -70,7 +70,7 @@ public class Zone2GameFlowManager2D : GameFlowManager2D
 
         yield return StartCoroutine(FadeInBothSeedlings());
 
-        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 1, true, "请将选择一株秧苗插下去吧，见证生命如何铺满大地"));
+        yield return StartCoroutine(ShowMultilineSubtitleWithVoice(2, 1, true, "请选择一株秧苗插下去吧，见证生命如何铺满大地"));
 
         SetDraggable(riceSeedling1, true);
         SetDraggable(riceSeedling2, true);
