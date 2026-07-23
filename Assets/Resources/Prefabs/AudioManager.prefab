@@ -48,8 +48,8 @@ MonoBehaviour:
   voiceSource: {fileID: 0}
   sfxSource: {fileID: 0}
   bgmMaxVolume: 0.7
-  voiceMaxVolume: 1
-  sfxMaxVolume: 1
+  voiceMaxVolume: 0.8
+  sfxMaxVolume: 0.8
   bgmClip: {fileID: 8300000, guid: 2944431201acf674396b0aff32c9392f, type: 3}
   bgmFadeInDuration: 3
   bgmFadeOutDuration: 3

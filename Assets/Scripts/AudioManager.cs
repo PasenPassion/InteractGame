@@ -89,7 +89,7 @@ public class AudioManager : MonoBehaviour
         bgmSource.loop = true;
         bgmSource.playOnAwake = false;
         bgmSource.clip = bgmClip;
-        bgmSource.volume = 0f;
+        bgmSource.volume = bgmMaxVolume;
 
         // 设置语音播放器
         voiceSource.loop = false;
@@ -150,6 +150,7 @@ public class AudioManager : MonoBehaviour
         {
             bgmSource.volume = 0f;
             bgmSource.Play();
+            bgmSource.volume = 0f;
             StartCoroutine(FadeBGMVolume(0f, bgmMaxVolume, bgmFadeInDuration));
         }
     }
