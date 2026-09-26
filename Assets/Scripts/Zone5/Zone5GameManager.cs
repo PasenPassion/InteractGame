@@ -197,6 +197,9 @@ public class Zone5GameManager : GameFlowManager2D
     {
         for (int i = 0; i < 4; i++)
         {
+            // 已被跳过：直接结束，不再启动后续机器的晃动动画
+            if (skipRequested) yield break;
+
             if (leftMachines[i] != null)
                 StartCoroutine(ShakeMachine(leftMachines[i], leftMachineOrigins[i], shakeDuration));
             yield return WaitSkippable(shakeInterval);
@@ -206,11 +209,16 @@ public class Zone5GameManager : GameFlowManager2D
     private IEnumerator LeftMachineSubtitleRoutine()
     {
         yield return new WaitForSeconds(0.3f);
+        if (skipRequested) yield break;
+
         StartCoroutine(ShowMultilineSubtitleWithVoice(5, 3, false, "机器轰鸣！他们正在进行加工"));
         // 先计算字幕总时长
         float subtitleTotalDuration = GetSubtitleTotalDuration(5, 3, 1);
         float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
         yield return WaitSkippable(effectDuration);
+
+        // 已被跳过：不再朗读第二段解说
+        if (skipRequested) yield break;
 
         StartCoroutine(ShowMultilineSubtitleWithVoice(5, 4, false, "这些机器会帮助我们把米堆中的石子和谷壳等杂质过滤掉"));
         // 先计算字幕总时长
@@ -300,6 +308,9 @@ public class Zone5GameManager : GameFlowManager2D
     {
         for (int i = 0; i < 4; i++)
         {
+            // 已被跳过：直接结束，不再启动后续机器的晃动动画
+            if (skipRequested) yield break;
+
             if (rightMachines[i] != null)
                 StartCoroutine(ShakeMachine(rightMachines[i], rightMachineOrigins[i], shakeDuration));
             yield return WaitSkippable(shakeInterval);
@@ -310,7 +321,7 @@ public class Zone5GameManager : GameFlowManager2D
     {
         StartCoroutine(ShowMultilineSubtitleWithVoice(5, 7, false, "一起期待大米的终极华丽变身！"));
         // 先计算字幕总时长
-        float subtitleTotalDuration = GetSubtitleTotalDuration(5, 8, 1);
+        float subtitleTotalDuration = GetSubtitleTotalDuration(5, 7, 1);
         float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
         yield return WaitSkippable(effectDuration);
     }

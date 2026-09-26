@@ -52,9 +52,8 @@ public abstract class GameFlowManager2D : MonoBehaviour
     protected bool isTransitionPlaying = false;
 
     // 跳过相关
-    protected bool skipRequested = false;         // 跳过信号（置位后保持到本段对话彻底结束）
+    protected bool skipRequested = false;         // 跳过信号（置位后一直保持到下一次玩家交互）
     protected bool isSkippable = false;           // 当前是否存在可跳过的对话
-    private int skipRequestedFrame = -1;          // 收到跳过请求的帧号
     private float skipInputLock = 0f;             // 防误触倒计时
 
     // 音频管理器引用
@@ -64,6 +63,8 @@ public abstract class GameFlowManager2D : MonoBehaviour
     {
         // 获取音频管理器实例
         audioManager = AudioManager.Instance;
+
+        skipRequested = false;
 
         // 初始化隐藏字幕
         if (subtitleText != null)
@@ -79,13 +80,6 @@ public abstract class GameFlowManager2D : MonoBehaviour
         {
             skipInputLock -= Time.unscaledDeltaTime;
             return;
-        }
-
-        // 本段对话已彻底结束后（至少隔一帧）清除跳过信号，
-        // 保证同一次点击能被所有并发的特效协程看到
-        if (skipRequested && !isSkippable && Time.frameCount > skipRequestedFrame)
-        {
-            skipRequested = false;
         }
 
         if (!allowClickToSkip) return;
@@ -106,14 +100,13 @@ public abstract class GameFlowManager2D : MonoBehaviour
     public bool CanSkip => isSkippable && !isTransitionPlaying && !skipRequested;
 
     /// <summary>
-    /// 请求跳过当前对话：立即掐掉语音，并让所有等待与特效快进到终态
+    /// 请求跳过当前对话：立即掐掉语音，并让本流程内所有等待与特效快进到终态
     /// </summary>
     public void RequestSkip()
     {
         if (!isSkippable || isTransitionPlaying || skipRequested) return;
 
         skipRequested = true;
-        skipRequestedFrame = Time.frameCount;
 
         if (audioManager == null)
             audioManager = AudioManager.Instance;
@@ -122,10 +115,13 @@ public abstract class GameFlowManager2D : MonoBehaviour
     }
 
     /// <summary>
-    /// 锁定跳过输入一小段时间（拖放落区后调用，避免刚放下就误触发跳过）
+    /// 玩家开始新的交互（拖放落区）：锁定一小段时间避免误触，并清掉上一次的跳过信号。
+    /// 跳过信号只在「新的玩家交互」或「转场」处清除，因此一次点击会贯穿整个当前流程，
+    /// 流程内的所有等待与画面特效都会快进到终态，直到下一步交互开放。
     /// </summary>
     public void LockSkipInput(float duration = -1f)
     {
+        skipRequested = false;
         skipInputLock = duration > 0f ? duration : skipLockTime;
     }
 
