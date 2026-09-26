@@ -70,6 +70,8 @@ public class DropZone2D : MonoBehaviour
 
         if (flowManager != null)
         {
+            // 锁定一小段时间，避免刚放下就误触发「点击跳过」
+            flowManager.LockSkipInput();
             flowManager.HandleDrop(droppedObject, zoneType);
         }
     }

@@ -190,10 +190,14 @@ public class Zone3GameFlowManager2D : GameFlowManager2D
 
         if (clip != null)
         {
-            audioManager.PlaySFX(clip);
+            // 用语音通道播放，这样点击跳过时能被立即掐断
+            audioManager.PlayVoice(clip);
         }
-        // 等待反馈显示时间
-        yield return new WaitForSeconds(clip.length);
+
+        // 等待反馈显示时间（可点击跳过）
+        BeginSkippableBlock();
+        yield return WaitSkippable(clip != null ? clip.length : feedbackDuration);
+        EndSkippableBlock();
 
         // 鸭子和反馈图片一起渐隐，让用户顿悟后继续
         StartCoroutine(FadeOutObject(duck, feedbackFadeDuration));

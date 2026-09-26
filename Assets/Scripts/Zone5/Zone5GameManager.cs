@@ -93,7 +93,7 @@ public class Zone5GameManager : GameFlowManager2D
         float subtitleTotalDuration = GetSubtitleTotalDuration(5, 0, 1);
         // 播放48小时特效，但确保它的总时间 <= 字幕总时长
         float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
-        yield return new WaitForSeconds(effectDuration);
+        yield return WaitSkippable(effectDuration);
 
         yield return StartCoroutine(ShowMultilineSubtitleWithVoice(5, 1, true,
             "但这里面还惨杂着石子、稻壳等杂物，无法直接食用",
@@ -199,7 +199,7 @@ public class Zone5GameManager : GameFlowManager2D
         {
             if (leftMachines[i] != null)
                 StartCoroutine(ShakeMachine(leftMachines[i], leftMachineOrigins[i], shakeDuration));
-            yield return new WaitForSeconds(shakeInterval);
+            yield return WaitSkippable(shakeInterval);
         }
     }
 
@@ -210,13 +210,13 @@ public class Zone5GameManager : GameFlowManager2D
         // 先计算字幕总时长
         float subtitleTotalDuration = GetSubtitleTotalDuration(5, 3, 1);
         float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
-        yield return new WaitForSeconds(effectDuration);
+        yield return WaitSkippable(effectDuration);
 
         StartCoroutine(ShowMultilineSubtitleWithVoice(5, 4, false, "这些机器会帮助我们把米堆中的石子和谷壳等杂质过滤掉"));
         // 先计算字幕总时长
         subtitleTotalDuration = GetSubtitleTotalDuration(5, 4, 1);
         effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
-        yield return new WaitForSeconds(effectDuration);
+        yield return WaitSkippable(effectDuration);
     }
 
     private IEnumerator RightMachineSequence()
@@ -241,7 +241,7 @@ public class Zone5GameManager : GameFlowManager2D
         // 先计算字幕总时长
         float subtitleTotalDuration = GetSubtitleTotalDuration(5, 8, 1);
         float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
-        yield return new WaitForSeconds(effectDuration);
+        yield return WaitSkippable(effectDuration);
 
         if (AudioManager.Instance != null)
         {
@@ -257,6 +257,11 @@ public class Zone5GameManager : GameFlowManager2D
 
     override protected IEnumerator PlayTransitionVideo()
     {
+        // 转场视频期间禁止跳过
+        isTransitionPlaying = true;
+        isSkippable = false;
+        skipRequested = false;
+
         AudioManager.Instance.StopBGMAndDestroy();
         HideSubtitle();
         OnBeforePlayVideo(); // 调用子类重写的关卡逻辑
@@ -277,12 +282,15 @@ public class Zone5GameManager : GameFlowManager2D
             float videoDuration = (float)transitionVideoPlayer.length;
             yield return new WaitForSeconds(videoDuration + 0.5f);
 
+            isTransitionPlaying = false;
+
             if (!string.IsNullOrEmpty(nextSceneName))
                 SceneManager.LoadScene(nextSceneName);
         }
         else if (!string.IsNullOrEmpty(nextSceneName))
         {
             yield return new WaitForSeconds(1f);
+            isTransitionPlaying = false;
             SceneManager.LoadScene(nextSceneName);
         }
         yield return null;
@@ -294,7 +302,7 @@ public class Zone5GameManager : GameFlowManager2D
         {
             if (rightMachines[i] != null)
                 StartCoroutine(ShakeMachine(rightMachines[i], rightMachineOrigins[i], shakeDuration));
-            yield return new WaitForSeconds(shakeInterval);
+            yield return WaitSkippable(shakeInterval);
         }
     }
 
@@ -304,7 +312,7 @@ public class Zone5GameManager : GameFlowManager2D
         // 先计算字幕总时长
         float subtitleTotalDuration = GetSubtitleTotalDuration(5, 8, 1);
         float effectDuration = Mathf.Max(subtitleLineDelay, subtitleTotalDuration + subtitleNextLineDelay);
-        yield return new WaitForSeconds(effectDuration);
+        yield return WaitSkippable(effectDuration);
     }
 
     private IEnumerator ShakeMachine(GameObject machine, Vector3 originalPos, float duration)
@@ -325,7 +333,7 @@ public class Zone5GameManager : GameFlowManager2D
         glowEffect.PlayGlow();
 
         float elapsed = 0f;
-        while (elapsed < duration)
+        while (elapsed < duration && !skipRequested)
         {
             elapsed += Time.deltaTime;
             float decay = 1f - (elapsed / duration);

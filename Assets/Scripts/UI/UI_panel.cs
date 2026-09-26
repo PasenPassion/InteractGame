@@ -12,6 +12,11 @@ public class UI_panel : MonoBehaviour
     private static UI_panel instance;
     public static UI_panel Instance => instance;
 
+    /// <summary>
+    /// 设置面板当前是否打开
+    /// </summary>
+    public bool IsPanelOpen => panelRoot != null && panelRoot.activeSelf;
+
     private GameObject panelRoot;
     private Button returnButton;
     private Button keepOnButton;

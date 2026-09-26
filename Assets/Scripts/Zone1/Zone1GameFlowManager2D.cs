@@ -258,7 +258,7 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
              "而是蚯蚓肥、发酵稻壳和黑土混合而成的育苗基质",
              "它可以为幼苗提供适宜的生长环境、营养和水分"
          ));
-        yield return new WaitForSeconds(subtitleNextLineDelay);
+        yield return WaitSkippable(subtitleNextLineDelay);
         // 显示新字幕
         StartCoroutine(ShowMultilineSubtitleWithVoice(1, 7, true, "快把埋好种子的盘子拖进育苗工厂吧！"));
 
@@ -325,7 +325,7 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
         if (greenhouseOverlay != null) greenhouseOverlay.SetActive(true);
 
         yield return StartCoroutine(ShowMultilineSubtitleWithVoice(1, 11, true, "育秧大棚能提高育秧的成秧率，减轻水稻秧苗生产自然风险"));
-        yield return new WaitForSeconds(subtitleNextLineDelay);
+        yield return WaitSkippable(subtitleNextLineDelay);
 
         ShowSubtitle("第一关结束");
 
@@ -368,7 +368,7 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
         // 保持
         if (holdTimeLocal > 0)
         {
-            yield return new WaitForSeconds(holdTimeLocal);
+            yield return WaitSkippable(holdTimeLocal);
         }
 
         // 渐隐
@@ -396,7 +396,7 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
         sr.color = color;
 
         float elapsedTime = 0f;
-        while (elapsedTime < duration)
+        while (elapsedTime < duration && !skipRequested)
         {
             elapsedTime += Time.deltaTime;
             float alpha = Mathf.Clamp01(elapsedTime / duration);
@@ -415,7 +415,7 @@ public class Zone1GameFlowManager2D : GameFlowManager2D
         float startAlpha = color.a;
         float elapsedTime = 0f;
 
-        while (elapsedTime < duration)
+        while (elapsedTime < duration && !skipRequested)
         {
             elapsedTime += Time.deltaTime;
             float alpha = Mathf.Lerp(startAlpha, 0f, elapsedTime / duration);
